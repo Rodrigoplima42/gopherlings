@@ -1,0 +1,5 @@
+Quantos caracteres cabem entre aspas simples? E quantos há em Bia?
+~
+Um texto com mais de um caractere vai entre aspas duplas.
+~
+A linha certa é: nome := "Bia"

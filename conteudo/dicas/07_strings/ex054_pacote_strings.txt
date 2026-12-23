@@ -1,0 +1,5 @@
+As duas funções fizeram o trabalho delas, mas o resultado foi jogado fora.
+~
+Guarde o resultado de cada uma de volta em cupom.
+~
+Use cupom = strings.TrimSpace(cupom) e cupom = strings.ToUpper(cupom)

@@ -1,0 +1,5 @@
+A borracha está no estoque, com quantidade 0, mas foi tratada como se não estivesse.
+~
+Deixe o próprio map dizer se a chave existe, pedindo os dois valores.
+~
+Troque as duas primeiras linhas por: quantidade, existe := estoque[produto]

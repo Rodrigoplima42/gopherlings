@@ -1,0 +1,5 @@
+O switch está comparando a idade, um número, com idade < 12, que é verdadeiro ou falso.
+~
+Quando os cases são condições, o switch não leva valor nenhum.
+~
+A linha certa é: switch {

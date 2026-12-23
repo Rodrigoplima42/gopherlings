@@ -1,0 +1,19 @@
+#!/bin/sh
+raiz=$(cd "$(dirname "$0")" && pwd) || exit 1
+programa="$raiz/.cache/gopherlings"
+
+if ! command -v go >/dev/null 2>&1; then
+    echo "Não encontrei o comando 'go'. Instale o Go 1.27 ou mais novo." >&2
+    exit 1
+fi
+
+# Na primeira vez, e de novo sempre que o código do próprio gopherlings mudar.
+if [ ! -x "$programa" ] || [ -n "$(find "$raiz/src" "$raiz/go.mod" -newer "$programa")" ]; then
+    echo "Preparando o gopherlings..." >&2
+    if ! (cd "$raiz" && GOWORK=off GOFLAGS= go build -o "$programa" ./src); then
+        echo "Não consegui compilar o gopherlings. Ele precisa do Go 1.27 ou mais novo." >&2
+        exit 1
+    fi
+fi
+
+GOPHERLINGS_RAIZ="$raiz" exec "$programa" "$@"

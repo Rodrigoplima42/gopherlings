@@ -1,0 +1,5 @@
+A soma deu 3, que é 0 + 1 + 2: são as posições, e não os preços.
+~
+Peça as duas coisas e ignore a primeira com _
+~
+A linha certa é: for _, preco := range precos {

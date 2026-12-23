@@ -1,0 +1,10 @@
+Não há um case para bool, então ele cai no default.
+~
+Acrescente case bool: e, dentro dele, use v como condição de um if.
+~
+Troque o TODO por:
+case bool:
+	if v {
+		return "verdadeiro"
+	}
+	return "falso"

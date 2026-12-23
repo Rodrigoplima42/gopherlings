@@ -1,0 +1,8 @@
+A main chama saudar, mas essa função ainda não existe.
+~
+Siga o modelo do comentário, trocando o nome e o texto.
+~
+Escreva, no lugar do TODO:
+func saudar() {
+	fmt.Println("Bom dia!")
+}

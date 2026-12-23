@@ -1,0 +1,5 @@
+O append devolve o slice com o item novo, mas ninguém o guardou.
+~
+Guarde o resultado de volta em compras.
+~
+A linha certa é: compras = append(compras, "café")

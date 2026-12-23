@@ -1,0 +1,5 @@
+A função soma 20 na cópia dela, e a vida da main continua em 50.
+~
+São três mudanças: o tipo do parâmetro vira *int, a soma usa *vida, e a main passa &vida.
+~
+Use func curar(vida *int) {, depois *vida += 20 e, na main, curar(&vida)

@@ -1,0 +1,5 @@
+Do jeito que está, basta uma das duas condições.
+~
+As duas precisam ser verdadeiras: é um "e", e não um "ou".
+~
+A linha certa é: return altura >= 1.4 && temIngresso

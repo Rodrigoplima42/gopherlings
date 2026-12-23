@@ -1,0 +1,5 @@
+A quantidade é int e o preço é float64. Para multiplicar, os dois precisam ser do mesmo tipo.
+~
+Converta a quantidade para float64, como no comentário.
+~
+A linha certa é: total := float64(quantidade) * preco

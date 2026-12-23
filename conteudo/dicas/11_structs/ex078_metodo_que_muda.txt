@@ -1,0 +1,5 @@
+O depósito entrou na cópia, e ela sumiu quando o método acabou.
+~
+Faça o método receber um ponteiro para a conta.
+~
+A linha certa é: func (c *Conta) Depositar(valor int) {

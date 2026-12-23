@@ -1,0 +1,5 @@
+São três cores, nas posições 0, 1 e 2.
+~
+A última posição é 2, e não 3.
+~
+A linha certa é: ultima := cores[2]

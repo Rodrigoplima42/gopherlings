@@ -1,0 +1,5 @@
+lider é uma cópia: os 5 pontos foram só para ela.
+~
+Guarde em lider o endereço do jogador.
+~
+A linha certa é: lider := &jogador

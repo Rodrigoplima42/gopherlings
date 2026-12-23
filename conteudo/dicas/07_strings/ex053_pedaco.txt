@@ -1,0 +1,5 @@
+Conte as posições da data a partir do 0. Em qual está o primeiro 2? E o começo do ano?
+~
+O dia começa na posição 0, e o ano, na 6.
+~
+Use data[0:2] e data[6:]

@@ -1,0 +1,5 @@
+O case do sábado está vazio, então ele não faz nada e o switch acaba.
+~
+Junte os dois dias no mesmo case. Depois disso, o return "?" também pode sair.
+~
+A linha certa é: case "sábado", "domingo":

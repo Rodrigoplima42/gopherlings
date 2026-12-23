@@ -1,0 +1,5 @@
+A mensagem está certa, mas o erro original não foi embrulhado, só o texto dele.
+~
+Troque o código usado para o erro no Errorf.
+~
+Use %w no lugar do %v.

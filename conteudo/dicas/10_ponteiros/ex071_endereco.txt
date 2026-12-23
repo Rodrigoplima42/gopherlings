@@ -1,0 +1,5 @@
+p quer um endereço, mas recebeu o próprio número.
+~
+Coloque o símbolo que pega o endereço antes de pontos.
+~
+A linha certa é: var p *int = &pontos

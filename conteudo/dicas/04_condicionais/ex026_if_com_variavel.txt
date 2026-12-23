@@ -1,0 +1,5 @@
+A última linha usa tamanho, mas ela já deixou de existir ali.
+~
+Crie a variável em uma linha própria, antes do if.
+~
+Escreva tamanho := len(palavra) e, na linha seguinte, if tamanho > 8 {

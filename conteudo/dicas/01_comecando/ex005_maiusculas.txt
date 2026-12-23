@@ -1,0 +1,5 @@
+Compare a primeira letra de print e println com a dos exercícios anteriores.
+~
+Os nomes certos são Print e Println, com P maiúsculo.
+~
+Use fmt.Print("Go é ") e fmt.Println("legal").

@@ -1,0 +1,5 @@
+A conta 1 / 0 derruba o programa. O erro precisa ser devolvido antes dela.
+~
+Use um if e, dentro dele, um return com os dois valores.
+~
+Troque o TODO por: if b == 0 { return 0, errors.New("divisão por zero") }

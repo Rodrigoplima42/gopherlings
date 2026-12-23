@@ -1,0 +1,8 @@
+ErroIdade ainda é uma struct comum. Falta o método que faz dela um erro.
+~
+O método não recebe nada e devolve uma string. Use fmt.Sprintf para montar a mensagem.
+~
+Troque o TODO por:
+func (e ErroIdade) Error() string {
+	return fmt.Sprintf("idade inválida: %d", e.Idade)
+}

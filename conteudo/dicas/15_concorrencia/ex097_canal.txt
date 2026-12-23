@@ -1,0 +1,8 @@
+A main para no envio e nunca chega à linha que recebe.
+~
+Envie de dentro de uma goroutine: go func() { ... }()
+~
+Troque a linha do envio por:
+go func() {
+	recados <- "cheguei"
+}()

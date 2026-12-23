@@ -1,0 +1,5 @@
+A main usa um campo que a struct ainda não tem.
+~
+Um campo se escreve com o nome e depois o tipo.
+~
+Troque o TODO por: Paginas int

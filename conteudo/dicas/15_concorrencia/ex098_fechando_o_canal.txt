@@ -1,0 +1,5 @@
+Depois do 4, o for da main continua esperando um número que nunca vem.
+~
+Feche o canal quando o laço de contar terminar.
+~
+Troque o TODO por: close(numeros)

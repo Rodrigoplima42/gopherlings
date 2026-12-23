@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="gopherlings">
+  <title>gopherlings</title>
+  <circle cx="120" cy="120" r="112" fill="#12A5C6"/>
+  <circle cx="120" cy="120" r="112" fill="none" stroke="#0B7F9B" stroke-width="6"/>
+  <!-- orelhas -->
+  <circle cx="72" cy="62" r="15" fill="#A9682F"/><circle cx="72" cy="63" r="8" fill="#F2B8A0"/>
+  <circle cx="168" cy="62" r="15" fill="#A9682F"/><circle cx="168" cy="63" r="8" fill="#F2B8A0"/>
+  <!-- cabeça -->
+  <path d="M120 36 C164 36 184 66 184 104 C184 140 166 170 120 170 C74 170 56 140 56 104 C56 66 76 36 120 36 Z" fill="#C98643"/>
+  <path d="M112 38 Q116 24 126 26 Q121 31 124 37 Z" fill="#A9682F"/>
+  <!-- focinho e dentes -->
+  <path d="M111 120 h18 v12 a4 4 0 0 1 -4 4 h-4 l-1 -2 l-1 2 h-4 a4 4 0 0 1 -4 -4 Z" fill="#FFFFFF"/>
+  <path d="M120 122 V134" stroke="#D5DCE3" stroke-width="1.6"/>
+  <ellipse cx="105" cy="112" rx="18" ry="14" fill="#F8E3C6"/><ellipse cx="135" cy="112" rx="18" ry="14" fill="#F8E3C6"/>
+  <path d="M110 98 Q120 92 130 98 Q128 108 120 109 Q112 108 110 98 Z" fill="#4A2C1A"/>
+  <!-- olhos -->
+  <ellipse cx="88" cy="84" rx="9" ry="11" fill="#2B1B12"/><circle cx="91" cy="80" r="3.4" fill="#FFFFFF"/>
+  <ellipse cx="152" cy="84" rx="9" ry="11" fill="#2B1B12"/><circle cx="155" cy="80" r="3.4" fill="#FFFFFF"/>
+  <ellipse cx="74" cy="106" rx="8" ry="5" fill="#E8906B" opacity="0.7"/><ellipse cx="166" cy="106" rx="8" ry="5" fill="#E8906B" opacity="0.7"/>
+  <!-- terminal -->
+  <rect x="36" y="138" width="168" height="80" rx="12" fill="#1C2733" stroke="#46586B" stroke-width="3"/>
+  <circle cx="52" cy="151" r="3.6" fill="#FF6B5E"/><circle cx="64" cy="151" r="3.6" fill="#FFC043"/><circle cx="76" cy="151" r="3.6" fill="#3DD68C"/>
+  <path d="M54 169 l10 10 M64 169 l-10 10" stroke="#FF6B5E" stroke-width="5" stroke-linecap="round"/>
+  <path d="M78 174 H128" stroke="#5B6B7C" stroke-width="6" stroke-linecap="round"/>
+  <path d="M52 197 l6 6 l10 -12" fill="none" stroke="#3DD68C" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 197 H160" stroke="#3DD68C" stroke-width="6" stroke-linecap="round"/>
+  <!-- patas -->
+  <g fill="#C98643" stroke="#A9682F" stroke-width="2.5">
+    <ellipse cx="99" cy="141" rx="13" ry="10"/>
+    <ellipse cx="141" cy="141" rx="13" ry="10"/>
+  </g>
+  <path d="M95 142 v7 M103 142 v7 M137 142 v7 M145 142 v7" stroke="#A9682F" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

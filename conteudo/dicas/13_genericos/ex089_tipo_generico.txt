@@ -1,0 +1,5 @@
+O item é devolvido, mas continua na pilha, e volta a sair na próxima vez.
+~
+Guarde em p.itens uma fatia dela mesma que vai até antes do último.
+~
+Troque o TODO por: p.itens = p.itens[:ultimo]

@@ -1,0 +1,5 @@
+O Gato não tem o método que a interface Falante pede.
+~
+Faça como o Cachorro: um método Falar, que devolve um texto.
+~
+Troque o TODO por: func (g Gato) Falar() string { return "Miau!" }

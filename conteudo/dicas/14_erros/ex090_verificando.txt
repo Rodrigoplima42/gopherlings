@@ -1,0 +1,5 @@
+nil quer dizer "nenhum erro". Em qual dos dois casos a idade é inválida?
+~
+A comparação está invertida.
+~
+A linha certa é: if err != nil {

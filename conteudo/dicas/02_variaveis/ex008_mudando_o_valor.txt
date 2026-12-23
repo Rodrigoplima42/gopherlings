@@ -1,0 +1,5 @@
+A variável pontos foi criada duas vezes.
+~
+Na segunda linha, a variável já existe: troque := por =
+~
+A linha certa é: pontos = 25

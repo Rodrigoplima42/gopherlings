@@ -1,0 +1,5 @@
+A posição depois dos dois pontos não entra: [:2] pega só a 0 e a 1.
+~
+Onde uma fatia para, a outra começa: é o mesmo número nas duas.
+~
+Use podio[:3] e podio[3:]

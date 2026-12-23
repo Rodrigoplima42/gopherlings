@@ -1,0 +1,5 @@
+De um lado do + há um texto e, do outro, um número.
+~
+Use strconv.Itoa(andar) no lugar de andar. O erro do import sem uso some junto.
+~
+A linha certa é: placa := "Andar " + strconv.Itoa(andar)

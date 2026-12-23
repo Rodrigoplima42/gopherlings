@@ -1,0 +1,5 @@
+O programa importa dois pacotes. Qual deles aparece dentro da main?
+~
+O pacote os não é usado em lugar nenhum. Apague a linha dele.
+~
+Deixe só o "fmt". Pode ser entre parênteses ou em uma linha só: import "fmt"

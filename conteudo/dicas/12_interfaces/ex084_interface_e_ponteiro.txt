@@ -1,0 +1,5 @@
+O método Ligar é de *Lampada, com asterisco, e sala é uma Lampada.
+~
+Passe o endereço da sala.
+~
+A linha certa é: var aparelho Ligavel = &sala

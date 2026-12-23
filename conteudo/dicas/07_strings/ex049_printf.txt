@@ -1,0 +1,5 @@
+O primeiro buraco recebe o nome. Ele está pedindo um texto ou um número?
+~
+Os dois códigos estão trocados: %s é para texto e %d é para inteiro.
+~
+A linha certa é: fmt.Printf("%s tem %d figurinhas\n", nome, figurinhas)

@@ -1,0 +1,5 @@
+O método já monta o texto certo, mas o fmt não o encontra.
+~
+O fmt procura por um nome exato.
+~
+Troque o nome do método de Texto para String.

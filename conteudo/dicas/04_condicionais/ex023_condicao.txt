@@ -1,0 +1,5 @@
+itens é um número, e o if quer saber sim ou não.
+~
+Compare itens com zero.
+~
+A linha certa é: if itens > 0 {

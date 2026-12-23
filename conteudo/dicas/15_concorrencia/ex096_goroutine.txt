@@ -1,0 +1,5 @@
+A verificação acontece antes de as goroutines acabarem o trabalho.
+~
+O WaitGroup tem um método que para até todas terminarem.
+~
+Troque o TODO por: espera.Wait()

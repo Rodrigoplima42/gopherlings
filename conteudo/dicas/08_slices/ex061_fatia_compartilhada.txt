@@ -1,0 +1,5 @@
+Só a copia foi mudada, mas o original mudou junto: os dois apontam para os mesmos valores.
+~
+Use slices.Clone na hora de copiar.
+~
+A linha certa é: copia := slices.Clone(original)

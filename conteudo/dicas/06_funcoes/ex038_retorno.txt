@@ -1,0 +1,5 @@
+A função faz a conta, mas não a entrega a ninguém.
+~
+Coloque return antes da conta.
+~
+A linha certa é: return n * 2

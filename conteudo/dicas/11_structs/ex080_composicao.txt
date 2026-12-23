@@ -1,0 +1,5 @@
+O Cachorro só tem a raça. Falta incluir nele tudo o que um Animal tem.
+~
+Escreva só o nome do tipo, em uma linha própria dentro da struct.
+~
+Troque o TODO por: Animal

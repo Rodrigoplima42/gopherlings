@@ -1,0 +1,5 @@
+O map foi declarado, mas nunca foi criado.
+~
+Troque a primeira linha por uma que use make.
+~
+A linha certa é: estoque := make(map[string]int)

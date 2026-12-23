@@ -1,0 +1,5 @@
+Atoi devolve dois valores, e só há uma variável para recebê-los.
+~
+Receba também o erro. O nome que todo mundo usa é err.
+~
+A linha certa é: idade, err := strconv.Atoi("33")

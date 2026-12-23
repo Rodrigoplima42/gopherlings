@@ -1,0 +1,5 @@
+Nenhuma das três variáveis recebeu um valor. Veja na lista com qual cada tipo começa.
+~
+O int começa em 0, a string começa vazia e o bool começa falso.
+~
+Os valores esperados são 0, "" e false.

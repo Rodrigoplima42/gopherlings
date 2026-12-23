@@ -1,0 +1,5 @@
+O visitas++ não pode ficar do lado direito do :=
+~
+Separe em duas linhas: primeiro some, depois guarde em total.
+~
+Escreva visitas++ em uma linha e total := visitas na seguinte.

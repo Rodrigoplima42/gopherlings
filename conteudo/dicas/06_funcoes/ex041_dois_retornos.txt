@@ -1,0 +1,5 @@
+A função devolve dois inteiros, mas só há uma variável para guardá-los.
+~
+Coloque uma segunda variável, resto, separada por vírgula.
+~
+A linha certa é: quociente, resto := dividir(17, 5)

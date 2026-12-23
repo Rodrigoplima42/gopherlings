@@ -1,0 +1,5 @@
+Sort muda a própria lista e não devolve nada, então não há o que guardar.
+~
+Chame a função sozinha, sem o notas = na frente.
+~
+A linha certa é: slices.Sort(notas)

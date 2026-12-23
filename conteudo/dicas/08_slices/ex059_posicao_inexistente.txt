@@ -1,0 +1,5 @@
+A lista tem 3 itens, nas posições 0, 1 e 2. O código pediu a 3.
+~
+Tire 1 do tamanho para chegar à última posição.
+~
+A linha certa é: return lista[len(lista)-1]

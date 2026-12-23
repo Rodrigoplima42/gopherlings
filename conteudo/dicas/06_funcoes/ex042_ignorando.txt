@@ -1,0 +1,5 @@
+A variável menor foi criada, mas ninguém a usa.
+~
+Troque menor por _ na linha que chama a função. Na função, não mexa.
+~
+A linha certa é: _, maior := extremos([]int{4, 9, 1})

@@ -1,0 +1,5 @@
+A conversão está ali, mas chega tarde: a divisão já aconteceu entre inteiros.
+~
+Converta cada variável, e não o resultado.
+~
+A linha certa é: porPessoa := float64(pizzas) / float64(pessoas)

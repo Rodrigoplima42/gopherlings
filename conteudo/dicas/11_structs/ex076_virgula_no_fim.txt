@@ -1,0 +1,5 @@
+Compare o fim das duas linhas dentro das chaves.
+~
+Falta uma vírgula depois do 1998.
+~
+A linha certa é: Ano: 1998,

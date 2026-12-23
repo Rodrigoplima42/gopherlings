@@ -1,0 +1,5 @@
+Quando a não é maior que b, a função chega ao fim sem devolver nada.
+~
+Se a não é o maior, qual é?
+~
+Troque o TODO por: return b

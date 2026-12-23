@@ -1,0 +1,5 @@
+Nem todo tipo aceita o < . A regra any promete pouco demais.
+~
+Escolha na lista a regra dos tipos que aceitam < e >.
+~
+A linha certa é: func Menor[T cmp.Ordered](a, b T) T {

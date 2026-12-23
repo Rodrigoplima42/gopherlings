@@ -1,0 +1,5 @@
+Você usou no exercício anterior a função que transforma um número no texto dele.
+~
+Troque string por strconv.Itoa.
+~
+A linha certa é: texto := strconv.Itoa(ano)

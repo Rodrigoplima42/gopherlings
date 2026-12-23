@@ -1,0 +1,5 @@
+somar quer vários números soltos, mas recebeu uma lista inteira.
+~
+Espalhe a lista com os três pontos.
+~
+A linha certa é: teste.Igual(somar(gastos...), 100)

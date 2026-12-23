@@ -1,0 +1,5 @@
+Qual variável foi calculada e depois esquecida?
+~
+O programa calcula comDesconto, mas imprime preco.
+~
+A linha certa é: fmt.Println("Preço com desconto:", comDesconto)

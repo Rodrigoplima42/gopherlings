@@ -1,0 +1,5 @@
+Text() devolve sempre a última linha lida. Quantas linhas o programa leu?
+~
+Falta ler a segunda linha antes de guardar a cidade.
+~
+Coloque leitor.Scan() antes da linha cidade := leitor.Text()

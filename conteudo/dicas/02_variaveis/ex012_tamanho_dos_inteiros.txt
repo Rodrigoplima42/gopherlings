@@ -1,0 +1,5 @@
+Veja na lista qual é o maior número que cabe em um int8.
+~
+Troque o tipo por um em que 200 caiba.
+~
+Por exemplo: var pessoas int16 = 200. Com int também funciona.

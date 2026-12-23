@@ -1,0 +1,5 @@
+A agenda foi criada, mas o map dentro dela ainda é nil.
+~
+Quem cria a agenda deve criar também o map, no campo contatos.
+~
+A linha certa é: return &Agenda{contatos: make(map[string]string)}

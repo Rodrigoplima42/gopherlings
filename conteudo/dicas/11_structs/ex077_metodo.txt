@@ -1,0 +1,5 @@
+Area é uma função solta: ela não sabe de qual retângulo se trata.
+~
+Ligue-a ao tipo com (r Retangulo) antes do nome, e pegue a largura e a altura de r.
+~
+Use func (r Retangulo) Area() float64 { e return r.Largura * r.Altura

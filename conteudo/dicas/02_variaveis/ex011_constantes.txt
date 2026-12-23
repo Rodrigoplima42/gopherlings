@@ -1,0 +1,5 @@
+O valor vai da direita para a esquerda: quem está à esquerda do = é que muda.
+~
+Inverta os dois lados da linha que dá erro.
+~
+A linha certa é: velocidade = limite

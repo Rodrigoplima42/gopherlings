@@ -1,0 +1,5 @@
+Cada vez que a palavra aparece, a contagem volta a ser 1.
+~
+Em vez de guardar 1, some 1 ao que já estava lá.
+~
+A linha certa é: vezes[palavra]++

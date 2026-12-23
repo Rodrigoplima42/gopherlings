@@ -1,0 +1,5 @@
+O Go não sabe se nome é um texto ou um número. Você precisa dizer.
+~
+Coloque o tipo depois de cada parâmetro: um é texto, o outro é inteiro.
+~
+A linha certa é: func avisar(nome string, mensagens int) {

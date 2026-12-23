@@ -1,0 +1,5 @@
+Veja onde está a chave { e releia o comentário.
+~
+Suba a { para o fim da linha do if.
+~
+A linha certa é: if temperatura > 30 {

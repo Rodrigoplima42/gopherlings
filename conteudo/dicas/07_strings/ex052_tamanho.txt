@@ -1,0 +1,5 @@
+As duas primeiras verificações estão certas: maçã tem 6 bytes. A variável letras é que precisa de outra conta.
+~
+Use a função do comentário no lugar de len.
+~
+A linha certa é: letras := utf8.RuneCountInString(fruta)

@@ -1,0 +1,5 @@
+Entre aspas, 20 é um texto, e não um número. E que tipo guarda o nome de uma pessoa?
+~
+Tire as aspas do 20 e troque o tipo de nome para string.
+~
+Use var idade int = 20 e var nome string = "Ana"

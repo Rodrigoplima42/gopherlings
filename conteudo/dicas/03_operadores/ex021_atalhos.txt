@@ -1,0 +1,5 @@
+Com o = na frente, a linha quer dizer "saldo passa a valer menos 30".
+~
+O sinal da conta vem antes do igual.
+~
+Use saldo -= 30 e saldo += 50

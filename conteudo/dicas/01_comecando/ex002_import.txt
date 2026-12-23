@@ -1,0 +1,5 @@
+O programa usa fmt.Println, mas em nenhum lugar diz que precisa do pacote fmt.
+~
+Troque a linha do TODO por um import, como no exemplo do comentário.
+~
+A linha certa é: import "fmt"

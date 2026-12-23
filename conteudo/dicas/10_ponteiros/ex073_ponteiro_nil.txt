@@ -1,0 +1,5 @@
+Na segunda chamada, p é nil, e *p tenta ler um lugar que não existe.
+~
+Antes do return, compare p com nil.
+~
+Troque o TODO por: if p == nil { return 0 }

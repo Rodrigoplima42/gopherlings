@@ -1,0 +1,5 @@
+O append acrescenta no fim, e o slice já começou com três zeros.
+~
+Ele precisa começar vazio, só com o espaço reservado.
+~
+A linha certa é: quadrados := make([]int, 0, 3)

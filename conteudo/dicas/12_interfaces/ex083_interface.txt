@@ -1,0 +1,5 @@
+A interface pede um método chamado Area. O Quadrado tem um com esse nome?
+~
+O método existe, mas com outro nome.
+~
+Troque CalcularArea por Area.

@@ -1,0 +1,5 @@
+O n é criado de novo, valendo 0, cada vez que o contador é chamado.
+~
+O n precisa ser criado uma vez só, fora da função de dentro.
+~
+Passe a linha n := 0 para antes do return func() int {

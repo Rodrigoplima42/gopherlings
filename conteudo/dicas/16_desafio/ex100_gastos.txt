@@ -1,0 +1,10 @@
+Resolva um TODO por vez e salve. A linha marcada com ✗ mostra qual deles falta.
+~
+TODO 1: if g.Valor <= 0 { return ErrValorInvalido }
+~
+TODO 2: percorra o.gastos com for _, g := range e some g.Valor em uma variável que começa em 0.0
+TODO 3: return o.limite - o.Total()
+~
+TODO 4: dentro de um for igual ao do Total, use somas[g.Categoria] += g.Valor
+~
+TODO 5: percorra os gastos e, se g.Valor > valor, use descricoes = append(descricoes, g.Descricao). Depois do laço, slices.Sort(descricoes)

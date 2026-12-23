@@ -1,0 +1,5 @@
+O Caio continua no map, só que com o valor false.
+~
+Use delete para tirar a chave.
+~
+A linha certa é: delete(presentes, "Caio")

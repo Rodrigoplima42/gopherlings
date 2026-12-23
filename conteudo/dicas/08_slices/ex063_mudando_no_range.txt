@@ -1,0 +1,5 @@
+O preco do laço é só uma cópia, que some a cada volta.
+~
+Peça a posição ao range e mude precos nessa posição.
+~
+Use for i := range precos { e, dentro, precos[i] *= 2

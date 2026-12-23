@@ -1,0 +1,5 @@
+Várias goroutines leem o mesmo valor antes de qualquer uma gravar o dela, e pontos se perdem.
+~
+Tranque no começo de Marcar e destranque no fim, com defer.
+~
+Troque o TODO por: p.trava.Lock() e, na linha de baixo, defer p.trava.Unlock()

@@ -1,0 +1,5 @@
+Salve de novo sem mudar nada além de um espaço: a ordem dos nomes que saem muda.
+~
+Você já ordenou uma lista no exercício da parte de slices. Use a mesma função em lista.
+~
+Troque o TODO por: slices.Sort(lista)

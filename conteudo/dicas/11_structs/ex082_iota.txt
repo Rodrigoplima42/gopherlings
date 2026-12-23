@@ -1,0 +1,5 @@
+Uma constante sem valor repete a conta da linha de cima. Repetindo 0, todas valem 0.
+~
+Use, no lugar do 0, a palavra que conta as linhas.
+~
+A linha certa é: Pequeno Tamanho = iota

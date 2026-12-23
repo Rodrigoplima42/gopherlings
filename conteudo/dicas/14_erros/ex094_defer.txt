@@ -1,0 +1,5 @@
+O arquivo está sendo fechado antes de ser lido. Resolva sem trocar as linhas de lugar.
+~
+Adie a linha que fecha o arquivo com a palavra que dá nome ao assunto.
+~
+A linha certa é: defer fmt.Println("Fechando o arquivo")

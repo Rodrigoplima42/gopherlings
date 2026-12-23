@@ -1,0 +1,5 @@
+O Go lê a linha com a } e entende que o if acabou ali.
+~
+Junte a } e o else na mesma linha.
+~
+A linha certa é: } else {

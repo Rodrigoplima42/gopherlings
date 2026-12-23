@@ -1,0 +1,8 @@
+O segundo tentar derruba o programa, porque ninguém segura o panic.
+~
+O formato é defer func() { ... }(), com os parênteses no fim, que chamam a função.
+~
+Dentro da função adiada, use:
+if recover() != nil {
+	mensagem = "caiu, mas seguimos"
+}

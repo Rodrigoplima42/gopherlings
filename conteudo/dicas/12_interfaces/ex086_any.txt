@@ -1,0 +1,5 @@
+Na segunda chamada o valor é um int, e a afirmação de que é uma string derruba o programa.
+~
+Peça os dois valores na mesma linha, em vez de decidir você que ok é true.
+~
+Troque as duas linhas por: texto, ok := valor.(string)

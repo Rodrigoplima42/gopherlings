@@ -1,0 +1,5 @@
+O Go diz que não conhece nome nem idade: elas nunca foram criadas.
+~
+Só com = você muda uma variável que já existe. Para criar, use :=
+~
+Use nome := "Ana" e idade := 20

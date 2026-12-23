@@ -1,0 +1,5 @@
+A linha ainda não tem colunas, então não há onde guardar o valor.
+~
+Use make para criar um slice de 3 inteiros e guarde-o em tabela[i].
+~
+Troque o TODO por: tabela[i] = make([]int, 3)
