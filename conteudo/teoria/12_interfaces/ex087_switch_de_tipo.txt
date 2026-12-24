@@ -1,0 +1,30 @@
+Uma pergunta, vários tipos
+
+Quando a caixa pode ter muitas coisas, uma fila de afirmações com ok fica
+longa. O switch com .(type) faz todas as perguntas em um lugar só, e entrega
+a variável já com o tipo certo em cada caso.
+
+    func tamanho(v any) int {
+        switch x := v.(type) {
+        case nil:
+            return 0
+        case string:
+            return len(x)
+        case []int:
+            return len(x)
+        }
+        return 1
+    }
+
+    tamanho("sol")         // 3
+    tamanho([]int{4, 5})   // 2
+    tamanho(nil)           // 0
+    tamanho(true)          // 1
+
+O Println é feito assim por dentro: pergunta o tipo e escolhe como mostrar.
+
+Se um case lista dois tipos, como case int, int64, a variável continua any,
+porque pode ser qualquer um dos dois.
+
+Onde se erra: usar um desses para tipos seus. Se você controla os tipos, dê
+um método a cada um e use uma interface. Não haverá case para esquecer.

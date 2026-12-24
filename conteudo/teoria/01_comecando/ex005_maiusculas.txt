@@ -1,0 +1,21 @@
+A letra que abre a porta
+
+Muitas linguagens têm palavras como public e private. O Go usa a primeira
+letra do nome. Quem lê sabe na hora se aquilo é para uso de fora, sem
+procurar onde foi criado.
+
+    strings.ToUpper("vento")   // "VENTO"
+    strings.toUpper("vento")   // não compila
+
+A regra vale para tudo que tem nome: funções, tipos, constantes e até os
+campos de uma struct.
+
+Maiúsculas e minúsculas também separam nomes. Para o Go, total e Total são
+duas coisas, sem nenhuma ligação.
+
+Quando há um parecido, a mensagem ajuda: "undefined: fmt.print (but have
+Print)".
+
+Onde se erra: esquecer essa regra nos seus próprios tipos. Um campo com
+minúscula é invisível para outros pacotes, e por isso some quando uma struct
+é transformada em JSON. Não aparece erro nenhum, só o dado faltando.

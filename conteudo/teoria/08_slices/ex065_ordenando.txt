@@ -1,0 +1,25 @@
+No lugar ou em uma nova
+
+Algumas funções mudam a lista que recebem. Outras devolvem uma nova. A
+assinatura conta: se não há nada depois dos parênteses, não há o que
+guardar. É o que diz "(no value) used as value".
+
+Para uma ordem diferente da natural, há o SortFunc, que recebe uma função de
+comparar. Ela dá um negativo se o primeiro vem antes, um positivo se vem
+depois e zero se tanto faz:
+
+    nomes := []string{"Mariana", "Eva", "Caio"}
+    slices.SortFunc(nomes, func(a, b string) int {
+        return len(a) - len(b)
+    })
+    nomes   // [Eva Caio Mariana]
+
+Entre textos, a ordem é a dos bytes. Maiúsculas vêm antes das minúsculas, e
+as letras com acento ficam depois do z:
+
+    s := []string{"b", "é", "Z", "a"}
+    slices.Sort(s)
+    s   // [Z a b é]
+
+Onde se erra: ordenar a lista de outra pessoa. Se quem chamou precisa da
+ordem original, copie antes.

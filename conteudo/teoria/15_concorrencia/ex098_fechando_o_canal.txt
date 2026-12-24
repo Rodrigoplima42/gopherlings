@@ -1,0 +1,28 @@
+Não vem mais nada
+
+Quem recebe não tem como adivinhar se ainda vem algo. O close é esse aviso.
+Os valores que já estavam a caminho ainda chegam, e só depois o range
+termina.
+
+    c := make(chan int, 1)
+    c <- 7
+    close(c)
+    <-c            // 7
+    v, ok := <-c
+    v              // 0
+    ok             // false
+
+Em um canal fechado e vazio, receber não espera. Dá na hora o valor zero, e
+o ok diz que não era um valor de verdade.
+
+Enviar depois de fechar derruba o programa:
+
+    c <- 8   // panic
+
+É por isso que quem fecha é quem envia: só ele sabe que acabou.
+
+Fechar não é como fechar um arquivo. Só é preciso se alguém está esperando o
+fim, como um range.
+
+Onde se erra: fechar dentro do laço, ou com várias goroutines enviando no
+mesmo canal. A primeira que fecha derruba as outras.

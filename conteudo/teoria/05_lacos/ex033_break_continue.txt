@@ -1,0 +1,28 @@
+Pular uma ou parar tudo
+
+Os dois desviam do caminho normal do laço. O continue desiste desta volta e
+vai para a próxima. O break desiste do laço inteiro.
+
+    for n := range 6 {
+        if n%2 == 0 {
+            continue
+        }
+        fmt.Println(n)
+    }
+
+    // 1
+    // 3
+    // 5
+
+O continue é bom para tirar do caminho, logo no começo, os casos que não
+interessam. O resto da volta fica sem um if em volta.
+
+O break costuma aparecer em buscas. Se você já achou, não há por que olhar o
+resto.
+
+Em um laço dentro de outro, os dois valem só para o mais próximo. Para sair
+do de fora, o Go permite dar um nome a ele, uma etiqueta, e escrever break
+nome.
+
+Onde se erra: ler o enunciado depressa. "Ignore" e "pare" são pedidos
+diferentes, e cada um tem a sua palavra.

@@ -1,0 +1,24 @@
+Um texto ou um número
+
+Entre aspas simples, o Go guarda o código do caractere, que é um número. O
+tipo se chama rune, e é outro nome para o int32.
+
+    letra := 'a'
+    letra              // 97
+    letra + 1          // 98
+    string(letra + 1)  // "b"
+
+Por isso 'Bia' não faz sentido: são três códigos no lugar de um. A mensagem
+diz "more than one character in rune literal".
+
+Há um terceiro jeito, com crases. Ali a barra invertida não tem nada de
+especial, e o texto pode ocupar várias linhas:
+
+    pasta := `C:\novo`
+    len(pasta)   // 7
+
+Entre aspas duplas, o \n viraria uma quebra de linha.
+
+Onde se erra: vir do Python ou do JavaScript, em que as aspas simples e as
+duplas fazem o mesmo. Em Go, "a" e 'a' são de tipos diferentes, e não podem
+ser comparados.

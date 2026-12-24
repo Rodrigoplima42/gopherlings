@@ -1,0 +1,24 @@
+Inteiro com inteiro dá inteiro
+
+O tipo do resultado é o dos valores que entraram. Dois inteiros só podem dar
+um inteiro, e o que passa disso é cortado.
+
+    1 / 2      // 0
+    -7 / 2     // -3
+    1.0 / 2    // 0.5
+
+O corte vai em direção ao zero, sem arredondar.
+
+A ordem também pesa. Em uma porcentagem, dividir primeiro joga fora tudo o
+que importava:
+
+    acertos, total := 3, 4
+    acertos / total * 100   // 0
+    acertos * 100 / total   // 75
+
+Dividir um inteiro por zero derruba o programa. Com casas decimais, o
+resultado é um infinito, +Inf.
+
+Onde se erra: converter tarde demais. Se a divisão já foi feita entre
+inteiros, as casas decimais não existem mais, e a conversão só põe um tipo
+novo em um número que já perdeu o que tinha.

@@ -7,8 +7,8 @@ import (
 	"strings"
 )
 
-// Exercicio é um exercício do curso. O original, a solução e as dicas ficam em conteudo/ e nunca
-// mudam; o aluno edita a cópia que está em exercicios/.
+// Exercicio é um exercício do curso. O original, a solução, as dicas e a teoria ficam em conteudo/ e
+// nunca mudam; o aluno edita a cópia que está em exercicios/.
 type Exercicio struct {
 	raiz   string
 	Topico string // 06_funcoes
@@ -54,6 +54,15 @@ func (e *Exercicio) Dicas() []string {
 		return nil
 	}
 	return strings.Split(strings.TrimSpace(string(conteudo)), "\n~\n")
+}
+
+// Teoria é o que está por trás do exercício. A primeira linha é o título. Vazia se não houver.
+func (e *Exercicio) Teoria() string {
+	conteudo, err := os.ReadFile(filepath.Join(e.raiz, "conteudo", "teoria", e.Topico, e.Nome+".txt"))
+	if err != nil {
+		return ""
+	}
+	return strings.TrimSpace(string(conteudo))
 }
 
 // Entrada é o que o programa recebe como se fosse digitado.

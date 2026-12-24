@@ -1,0 +1,24 @@
+As três partes do laço
+
+A primeira parte roda uma vez só. A segunda é perguntada antes de cada
+volta, até antes da primeira. A terceira roda no fim de cada volta. Se a
+pergunta der falso logo de cara, não há volta nenhuma.
+
+    for i := 10; i > 0; i -= 4 {
+        fmt.Println(i)
+    }
+
+    // 10
+    // 6
+    // 2
+
+Depois do 2 viria o -2, e a pergunta responde não.
+
+A variável criada ali só existe dentro do laço.
+
+Duas formas são tão comuns que vale guardar. De 0, com i < n, são n voltas,
+e é a que combina com posições de listas. De 1, com i <= n, também são n
+voltas, e é a que combina com a contagem de gente.
+
+Onde se erra: ficar uma volta a mais ou a menos. Confira só a primeira e a
+última: que valor o i tem em cada uma?

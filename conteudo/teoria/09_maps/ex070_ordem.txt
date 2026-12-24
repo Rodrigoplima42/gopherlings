@@ -1,0 +1,20 @@
+Sorteada de propósito
+
+Nos primeiros anos, a ordem de um map parecia fixa em listas pequenas. Os
+programas passaram a contar com ela, e quebravam quando o Go mudava por
+dentro. A solução foi curiosa: sortear o ponto de partida a cada range, para
+ninguém depender disso.
+
+O Println é uma exceção que engana. Para a tela ficar sempre igual, ele
+mostra as chaves em ordem:
+
+    fmt.Println(map[string]int{"b": 1, "a": 2})   // map[a:2 b:1]
+
+No for, isso não acontece.
+
+Se a ordem de chegada importa, guarde também uma lista com as chaves. O map
+responde rápido, e a lista lembra a ordem. É comum usar os dois juntos.
+
+Onde se erra: rodar uma vez, ver a ordem certa e seguir em frente. Com
+poucos itens, o sorteio acerta de vez em quando. Um teste que ora passa e
+ora falha costuma ter um map por trás.

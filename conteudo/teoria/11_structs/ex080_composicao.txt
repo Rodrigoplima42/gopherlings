@@ -1,0 +1,31 @@
+Montar em vez de herdar
+
+Na herança, um tipo é uma versão de outro. O Go prefere a composição: um
+tipo tem outro dentro. Sem nome de campo, o de dentro empresta tudo o que
+tem.
+
+    type Motor struct {
+        Cavalos int
+    }
+    type Carro struct {
+        Motor
+        Cor string
+    }
+
+    fusca := Carro{Motor: Motor{Cavalos: 46}, Cor: "azul"}
+    fusca.Cavalos         // 46
+    fusca.Motor.Cavalos   // 46
+
+O nome do tipo vira o nome do campo, e o atalho é só um atalho.
+
+Um carro não passa a ser um motor. Onde se pede um, o outro não serve:
+
+    func ligar(m Motor) {}
+
+    ligar(fusca)         // não compila
+    ligar(fusca.Motor)
+
+Se os dois têm um método com o mesmo nome, vale o de fora.
+
+Onde se erra: escrever um nome antes, como motor Motor. Aí é um campo comum,
+e nada é emprestado.

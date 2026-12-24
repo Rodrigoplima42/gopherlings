@@ -1,0 +1,28 @@
+O segundo valor
+
+Um erro é qualquer valor que saiba dizer uma mensagem. O errors.New cria o
+mais simples. A função promete os dois valores, então todo return precisa
+dar os dois.
+
+    func sacar(saldo, valor int) (int, error) {
+        if valor > saldo {
+            return saldo, errors.New("saldo insuficiente")
+        }
+        return saldo - valor, nil
+    }
+
+    sacar(100, 30)   // 70 <nil>
+    sacar(10, 30)    // 10 saldo insuficiente
+
+A mensagem começa com minúscula e não leva ponto final, porque costuma ser
+emendada em outra.
+
+Dois erros com o mesmo texto não são o mesmo erro:
+
+    errors.New("ops") == errors.New("ops")   // false
+
+Quando alguém precisa reconhecer um erro, ele é criado uma vez só, em uma
+variável do pacote, com um nome que começa com Err.
+
+Onde se erra: devolver nil no caso ruim, ou só imprimir a mensagem. Quem
+chamou fica sem saber que falhou.

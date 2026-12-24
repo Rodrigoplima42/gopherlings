@@ -1,0 +1,29 @@
+Parar assim que souber
+
+O && e o || leem da esquerda para a direita e param quando a resposta já
+está decidida. Se o primeiro lado de um && é falso, o segundo nem é
+calculado.
+
+Isso serve de proteção:
+
+    pessoas := 0
+    pessoas > 0 && 100/pessoas > 10   // false
+
+Sem a primeira parte, a divisão por zero derrubaria o programa.
+
+Quando os dois aparecem juntos, o && é feito antes:
+
+    sol, mar, vento := true, false, false
+    sol || mar && vento     // true
+    (sol || mar) && vento   // false
+
+O ! inverte: !vazio se lê "não vazio".
+
+Onde se erra: traduzir a frase do português palavra por palavra. "Se o dia é
+6 ou 7" não vira isto:
+
+    dia := 3
+    dia == 6 || 7   // não compila
+
+Cada lado precisa ser uma pergunta completa: dia == 6 || dia == 7. Em Go, ao
+menos, o compilador avisa.

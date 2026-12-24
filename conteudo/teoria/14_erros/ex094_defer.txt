@@ -1,0 +1,28 @@
+Agendado para a saída
+
+Abrir algo e fechar são gestos que andam juntos, mas costumam ficar longe um
+do outro, com vários return no meio. O defer deixa escrever os dois lado a
+lado. A chamada fica agendada e roda na saída, seja qual for.
+
+Os agendamentos se empilham, e o último sai primeiro:
+
+    func desmontar() {
+        for i := range 3 {
+            defer fmt.Println("peça", i)
+        }
+        fmt.Println("começando")
+    }
+
+    desmontar()
+
+    // começando
+    // peça 2
+    // peça 1
+    // peça 0
+
+Os valores são lidos na hora de agendar, e não na de rodar. Por isso cada
+peça lembrou o seu número.
+
+Onde se erra: usar defer em um laço longo que abre arquivos. Ele espera o
+fim da função, e não o da volta, e todos ficam abertos até lá. Ponha o corpo
+do laço em uma função própria.

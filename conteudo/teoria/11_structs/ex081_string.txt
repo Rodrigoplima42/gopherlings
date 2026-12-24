@@ -1,0 +1,22 @@
+O valor se apresenta
+
+Antes de mostrar um valor, o fmt pergunta se ele sabe se descrever. A
+pergunta é: você tem um método String() string? Se tem, é o texto dele que
+aparece. Serve para o Println, para o %v e para o %s.
+
+    type Dinheiro int
+
+    func (d Dinheiro) String() string {
+        return fmt.Sprintf("R$ %d,%02d", d/100, d%100)
+    }
+
+    fmt.Println(Dinheiro(1250))   // R$ 12,50
+    Dinheiro(1250) + 50           // R$ 13,00
+
+O valor continua sendo um número, em centavos. Só a apresentação mudou.
+
+O nome precisa ser exatamente esse, com maiúscula, sem parâmetros e com uma
+string de volta. Se algo for diferente, o fmt não reconhece, e não reclama.
+
+Onde se erra: usar %v com o próprio valor dentro do String. O fmt chamaria o
+String de novo, que chamaria o fmt, sem fim. O vet percebe esse caso.

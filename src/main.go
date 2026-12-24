@@ -15,12 +15,13 @@ const ajuda = `Uso: ./gopherlings [comando]
   (sem comando)       modo interativo: reavalia a cada vez que você salva o arquivo
   rodar [n]           avalia um exercício uma vez
   dica [n] [quantas]  mostra a primeira dica, ou as primeiras "quantas"
+  teoria [n]          explica a teoria por trás do exercício
   lista               mostra todos os exercícios e o que já foi feito
   recomecar <n>       devolve o exercício ao estado original
   validar [n...]      confere o conteúdo do curso, todo ou só estes (para quem edita os exercícios)
   ajuda               mostra este texto
 
-Sem o número, rodar e dica usam o primeiro exercício pendente.`
+Sem o número, rodar, dica e teoria usam o primeiro exercício pendente.`
 
 func main() {
 	comando, argumentos := "", []string{}
@@ -81,13 +82,18 @@ func executar(comando string, argumentos []string) (certo bool, err error) {
 		m := interativo{curso: curso, executor: executor, terminal: terminal}
 		return true, m.Rodar(inicial)
 
-	case "rodar", "dica":
+	case "rodar", "dica", "teoria":
 		e, err := escolherOuPendente(curso, argumentos)
 		if err != nil {
 			return false, err
 		}
 		if e == nil {
 			mostrarFim()
+			return true, nil
+		}
+		if comando == "teoria" {
+			mostrarCabecalho(curso, e)
+			mostrarTeoria(e)
 			return true, nil
 		}
 		resultado, err := executor.Avaliar(e, e.Arquivo())

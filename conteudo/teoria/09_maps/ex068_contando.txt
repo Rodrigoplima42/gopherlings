@@ -1,0 +1,26 @@
+Ler, mudar e guardar
+
+Escrever contagem[x]++ é o mesmo que ler o valor daquela chave, somar 1 e
+guardar de volta. Na primeira vez, a leitura dá zero, e a conta sai certa
+sem nenhum if.
+
+O mesmo truque junta itens em grupos, porque o valor zero de uma lista
+aceita append:
+
+    grupos := make(map[int][]string)
+    for _, p := range []string{"sol", "mar", "lago"} {
+        grupos[len(p)] = append(grupos[len(p)], p)
+    }
+    grupos   // map[3:[sol mar] 4:[lago]]
+
+Com structs dentro do map, há um limite. Não dá para mudar um campo direto:
+
+    type Time struct{ Pontos int }
+
+    tabela := map[string]Time{"Santa": {10}}
+    tabela["Santa"].Pontos = 13   // não compila
+
+É preciso tirar a struct, mudar e guardar de volta.
+
+Onde se erra: usar = onde devia haver uma conta. A atribuição apaga o que já
+havia, e só a última vez conta.

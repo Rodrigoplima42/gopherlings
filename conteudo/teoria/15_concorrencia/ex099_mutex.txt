@@ -1,0 +1,25 @@
+Três passos que parecem um
+
+Somar 1 parece um gesto só, mas são três: ler, somar, guardar. Se duas
+goroutines leem o mesmo 5 antes de alguém guardar, as duas guardam 6, e uma
+soma se perde. Isso se chama corrida, ou data race.
+
+O Mutex é uma porta com uma chave só. Quem entra tranca, e os outros
+esperam. Os três passos voltam a ser um, visto de fora.
+
+Para um número só, há algo mais simples, os tipos do pacote atomic:
+
+    var total atomic.Int64
+    var espera sync.WaitGroup
+    for range 1000 {
+        espera.Go(func() { total.Add(1) })
+    }
+    espera.Wait()
+    total.Load()   // 1000
+
+O Go tem um detector de corridas: go run -race avisa quando duas goroutines
+se atropelam.
+
+Onde se erra: trancar só na hora de escrever. Quem lê também precisa
+trancar. E não copie uma struct que tem um Mutex: a cópia ganha outra
+tranca, e o vet reclama.

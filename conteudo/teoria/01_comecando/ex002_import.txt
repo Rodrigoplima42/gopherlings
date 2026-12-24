@@ -1,0 +1,21 @@
+Caixas de ferramentas
+
+Um pacote é uma pasta de código com um nome. O Go já vem com mais de cem,
+para textos, datas, arquivos, internet. Nenhum entra sozinho no seu
+programa: quem lê o alto do arquivo sabe tudo o que ele usa.
+
+    import "math"
+
+    math.Sqrt(81)   // 9
+    math.Pi         // 3.141592653589793
+
+Depois do import, o nome do pacote vem antes de cada coisa dele. Isso parece
+repetitivo, mas responde na hora de onde veio aquele Sqrt.
+
+Alguns caminhos têm uma barra, como "unicode/utf8". Nesses, o nome usado no
+código é o do fim, utf8.
+
+A lista dos pacotes, com exemplos, está em pkg.go.dev/std.
+
+Onde se erra: escrever o import depois da main ou no meio do código. Ele vem
+logo depois do package, e antes de todo o resto.

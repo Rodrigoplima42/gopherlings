@@ -1,0 +1,23 @@
+Duas respostas de uma vez
+
+Muitas perguntas têm mais de uma resposta. Em outras linguagens, seria
+preciso criar um objeto ou uma lista para juntá-las. O Go deixa a função
+devolver várias, e você verá isso em toda parte.
+
+    antes, depois, achou := strings.Cut("cor=azul", "=")
+    antes    // "cor"
+    depois   // "azul"
+    achou    // true
+
+Os valores não formam uma caixa que se guarda inteira. São valores soltos, e
+cada um precisa de um nome:
+
+    tudo := strings.Cut("cor=azul", "=")   // não compila
+
+Quem decide a ordem é a função. Os nomes são seus.
+
+O caso mais famoso é o resultado com um erro, que tem um tópico só dele mais
+à frente.
+
+Onde se erra: ler "assignment mismatch: 1 variable but returns 2 values" e
+mexer na função. Ela está certa. Falta um nome na linha que a chama.

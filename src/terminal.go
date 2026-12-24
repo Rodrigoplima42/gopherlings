@@ -114,6 +114,7 @@ var (
 func verde(s string) string    { return cor("32", s) }
 func vermelho(s string) string { return cor("31", s) }
 func amarelo(s string) string  { return cor("33", s) }
+func magenta(s string) string  { return cor("35", s) }
 func ciano(s string) string    { return cor("36", s) }
 func negrito(s string) string  { return cor("1", s) }
 func apagado(s string) string  { return cor("2", s) }

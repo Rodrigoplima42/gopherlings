@@ -13,7 +13,7 @@ import (
 const minimoDicas = 2
 
 // validar é para quem mexe no conteúdo: confere se todo original falha, toda solução passa e há
-// dicas e explicações.
+// dicas, teoria e explicações.
 func validar(exercicios []*Exercicio, x *Executor) bool {
 	problemas := make([][]string, len(exercicios))
 	vagas := make(chan struct{}, max(1, runtime.NumCPU()/2)) // cada compilação já usa mais de um núcleo
@@ -64,6 +64,9 @@ func conferir(e *Exercicio, x *Executor) (problemas []string) {
 	}
 	if len(e.Dicas()) < minimoDicas {
 		problemas = append(problemas, fmt.Sprintf("tem menos de %d dicas", minimoDicas))
+	}
+	if e.Teoria() == "" {
+		problemas = append(problemas, "falta a teoria")
 	}
 	return problemas
 }

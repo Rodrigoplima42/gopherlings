@@ -1,0 +1,29 @@
+Pelo que sabe fazer
+
+Uma interface não diz o que um valor é, e sim o que ele sabe fazer. Quem tem
+os métodos serve, mesmo sem ter ouvido falar dela. Em Java, seria preciso
+escrever implements.
+
+    type Sonoro interface {
+        Som() string
+    }
+    type Sino struct{}
+
+    func (s Sino) Som() string { return "blém" }
+
+    func tocar(s Sonoro) string {
+        return s.Som() + "!"
+    }
+
+    tocar(Sino{})   // "blém!"
+    tocar(5)        // não compila
+
+As melhores são pequenas. As mais usadas do Go têm um método só: error,
+fmt.Stringer, io.Reader. Quanto menos se pede, mais tipos servem.
+
+A mensagem de erro diz o que falta, no fim, entre parênteses: "missing
+method Area".
+
+Onde se erra: ter o método com um nome parecido, ou com um retorno
+diferente. Tem que ser igual, letra por letra. Compare as duas linhas lado a
+lado.

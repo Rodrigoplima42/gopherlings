@@ -1,0 +1,27 @@
+A primeira que servir
+
+Uma corrente de else if é uma fila de porteiros. O primeiro que disser sim
+resolve, e os de trás nem são consultados. Quem chega ao segundo já ouviu um
+não do primeiro, e isso pode ser aproveitado:
+
+    func agua(graus int) string {
+        if graus < 0 {
+            return "gelo"
+        } else if graus < 100 {
+            return "líquida"
+        }
+        return "vapor"
+    }
+
+    agua(-5)   // "gelo"
+    agua(20)   // "líquida"
+    agua(130)  // "vapor"
+
+O segundo não precisa perguntar se é maior ou igual a zero. Se não fosse, já
+teria saído.
+
+Se uma condição mais larga vier primeiro, ela pega também os casos das
+outras. As de baixo nunca rodam, e o compilador não avisa.
+
+Onde se erra: testar só um valor. Teste um de cada faixa e, principalmente,
+os da fronteira, como 0 e 100.

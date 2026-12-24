@@ -1,0 +1,22 @@
+Uma linha só para isso
+
+Em C e em Java, o ++ também dá um valor, e muda conforme fica antes ou
+depois do nome. Dali saíram décadas de linhas difíceis de ler e de defeitos.
+No Go, ele só faz uma coisa: soma 1, em uma linha própria.
+
+    n := 1
+    n++
+    n     // 2
+    ++n   // não compila
+
+Assim ninguém precisa pensar se o valor foi lido antes ou depois da soma. A
+ordem das linhas já diz.
+
+O lugar mais comum dele é o fim de um for.
+
+Vale para qualquer tipo de número, até os que têm casas decimais. Para somar
+outro valor, há o +=, que vem logo adiante.
+
+Onde se erra: ler "unexpected ++ at end of statement" e trocar o ++ de lugar
+na mesma linha. Não há lugar certo ali. É preciso separar em duas: uma que
+muda e outra que usa.

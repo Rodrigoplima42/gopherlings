@@ -1,0 +1,27 @@
+Letras e bytes
+
+O computador guarda bytes, e cada byte só tem 256 valores. Para caber todas
+as letras do mundo, o UTF-8 usa de 1 a 4 bytes em cada uma. Quem o criou
+foram Ken Thompson e Rob Pike, que depois fizeram o Go.
+
+    len("sol")   // 3
+    len("céu")   // 4
+    len("🐹")    // 4
+
+O len é imediato, porque o tamanho em bytes já está guardado. Contar letras
+exige percorrer o texto.
+
+O for com range percorre letra por letra, e a posição que ele dá é a do byte
+em que a letra começa:
+
+    for i, letra := range "aço" {
+        fmt.Println(i, string(letra))
+    }
+
+    // 0 a
+    // 1 ç
+    // 3 o
+
+Onde se erra: testar só com palavras sem acento. Tudo parece certo, até
+alguém escrever "não". Se o assunto é o que a pessoa vê, conte letras. Se é
+espaço em disco, conte bytes.

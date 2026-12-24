@@ -1,0 +1,22 @@
+Pode ser que não seja
+
+Todo número vira texto, mas nem todo texto vira número. Por isso o Itoa
+devolve um valor, e o Atoi devolve dois. O segundo conta se deu certo.
+
+    strconv.Atoi("12")            // 12 <nil>
+    strconv.ParseFloat("2.5", 64) // 2.5 <nil>
+
+O nil aparece como <nil> na tela, e quer dizer que não há erro nenhum.
+Quando há, ele traz uma explicação:
+
+    _, err := strconv.Atoi("2a")
+    err   // strconv.Atoi: parsing "2a": invalid syntax
+
+Se deu errado, o número não vale nada, e costuma ser 0. Olhe o erro antes de
+usá-lo.
+
+O Atoi é rigoroso: não aceita espaço em volta, nem ponto, nem vírgula. Passe
+o texto por strings.TrimSpace antes, se ele veio de alguém digitando.
+
+Onde se erra: usar _ no lugar do erro porque "aqui sempre vem um número".
+Quem digita não sabe disso.

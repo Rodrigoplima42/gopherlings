@@ -1,0 +1,20 @@
+Peça e receba
+
+A primeira linha de uma função é um contrato. O compilador confere cada
+chamada, mesmo que ela nunca vá rodar.
+
+    strings.Repeat("ab", 2)   // "abab"
+    strings.Repeat("ab")      // não compila
+    strings.Repeat(2, "ab")   // não compila
+
+A mensagem mostra os dois lados: em "have", o que você passou, e em "want",
+o que era pedido. Compare um a um. O número escrito no código aparece como
+number, porque ainda não tem um tipo fixo.
+
+Não dá para deixar um de fora e contar com um valor padrão, porque o Go não
+tem isso. Quando uma função precisa de muitas opções, o costume é passar uma
+struct com tudo.
+
+Onde se erra: trocar a ordem de dois valores do mesmo tipo. Os tipos batem,
+e o compilador não tem como saber. Largura no lugar da altura passa sem
+aviso. Olhe os nomes na declaração.

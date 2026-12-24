@@ -1,0 +1,24 @@
+Uma janela para um array
+
+Um slice é uma coisinha pequena, com três informações: onde estão os itens,
+quantos são e quantos ainda cabem ali. Os itens ficam em um array por trás
+dele.
+
+Quando não cabe mais, o append cria um array maior, copia tudo para lá e
+devolve um slice que aponta para o novo. O antigo não fica sabendo. Por isso
+a resposta precisa ser guardada.
+
+    var notas []int
+    notas = append(notas, 8)
+    notas = append(notas, 6, 9)
+    notas        // [8 6 9]
+    len(notas)   // 3
+
+Um slice sem nada, que vale nil, já aceita append. Não é preciso criar uma
+lista vazia antes.
+
+Copiar tudo parece caro, mas o espaço cresce em saltos, e quase sempre sobra
+lugar. Na média, acrescentar é barato.
+
+Onde se erra: guardar a resposta em outra variável e continuar usando as
+duas. Às vezes elas dividem os mesmos itens, às vezes não.

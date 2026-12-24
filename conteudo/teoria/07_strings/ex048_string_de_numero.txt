@@ -1,0 +1,21 @@
+O número de uma letra
+
+Todo caractere tem um número, em uma tabela mundial chamada Unicode. A
+conversão string(n) procura na tabela: que letra tem este número? Ela não
+escreve o número por extenso.
+
+    string(rune(65))   // "A"
+    strconv.Itoa(65)   // "65"
+
+O rune ali diz com clareza que você quer a letra. Sem ele, o vet desconfia:
+
+    n := 65
+    string(n)   // o vet avisa
+
+O vet é um segundo leitor. O compilador recusa o que não faz sentido na
+linguagem. O vet aponta o que faz sentido, mas quase nunca é o que a pessoa
+queria. Ele vem com o Go, e o comando go vet o roda em qualquer projeto seu.
+
+Onde se erra: achar que uma conversão que compila é a que você quer. O nome
+do tipo com parênteses muda a forma do valor, e em Go um texto não é outra
+forma de um número.

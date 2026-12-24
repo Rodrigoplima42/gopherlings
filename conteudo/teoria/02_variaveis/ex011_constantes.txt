@@ -1,0 +1,22 @@
+Fixo desde a compilação
+
+Uma constante não é uma variável trancada. É um valor que o compilador já
+conhece e escreve direto nos lugares em que o nome aparece. Por isso só
+servem números, textos e booleans:
+
+    const dias = []string{"seg", "ter"}   // não compila
+    const agora = time.Now()              // não compila
+
+As duas só teriam valor com o programa rodando.
+
+Sem um tipo escrito, a constante se adapta a quem a usa:
+
+    const lados = 3
+    var inteiro int = lados
+    var decimal float64 = lados
+    decimal/2 + float64(inteiro)   // 4.5
+
+O nome segue o costume de sempre: maxItens, e não MAX_ITENS.
+
+Onde se erra: tirar o const porque o Go reclamou. Pergunte quem tem razão.
+Se o valor era para ser fixo, a linha que tenta mudá-lo é que está enganada.

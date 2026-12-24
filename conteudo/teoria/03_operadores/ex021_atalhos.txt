@@ -1,0 +1,24 @@
+O sinal vem primeiro
+
+O atalho lê a variável, faz a conta e guarda no mesmo lugar. Funciona com
+todas as contas, e o += também junta textos.
+
+    x := 10
+    x *= 3
+    x           // 30
+    x %= 7
+    x           // 2
+    s := "sol"
+    s += "aço"
+    s           // "solaço"
+
+Com os símbolos trocados, a linha continua válida, só que diz outra coisa. O
+= guarda, e o sinal passa a fazer parte do número: x =- 5 é o mesmo que x =
+-5.
+
+O gofmt entrega o engano. Ao salvar, ele reescreve com os espaços no lugar
+certo, e o x = -5 aparece na tela.
+
+Onde se erra: esperar que um engano desses dê erro. Para o compilador não há
+nada de errado. Quando um valor sai muito diferente do que devia, confira a
+ordem dos sinais.

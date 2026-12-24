@@ -1,0 +1,31 @@
+Nenhuma saída sem resposta
+
+O compilador não faz contas para saber que caminho o programa vai seguir.
+Ele só olha a forma: dá para chegar à última chave sem passar por um return?
+Se dá, a promessa pode não ser cumprida.
+
+Um switch com default, em que todos os lados devolvem, já resolve:
+
+    func dia(n int) string {
+        switch n {
+        case 0:
+            return "domingo"
+        default:
+            return "outro dia"
+        }
+    }
+
+    dia(0)   // "domingo"
+
+Um for com condição não basta, porque pode não dar nenhuma volta:
+
+    func achar(n int) string {   // não compila
+        for n > 0 {
+            return "achei"
+        }
+    }
+
+Um panic também conta como fim, porque dali ninguém passa.
+
+Onde se erra: pôr um return qualquer só para o erro sumir. Ele é a resposta
+de um caso de verdade. Pergunte qual é esse caso.

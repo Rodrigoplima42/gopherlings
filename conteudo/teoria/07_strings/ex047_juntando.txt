@@ -1,0 +1,22 @@
+Cada um com o seu tipo
+
+O + soma dois números ou junta dois textos. Com um de cada, o Go não tenta
+adivinhar qual dos dois você queria. Em JavaScript, "3" + 4 dá "34", e muita
+gente já perdeu tempo com isso.
+
+O pacote strconv, de string conversion, converte nos dois sentidos. O nome
+Itoa é antigo, vem do C, e quer dizer integer to ASCII.
+
+Ele só serve para int. Para qualquer valor, há o Sprint, que faz o texto que
+o Println mostraria:
+
+    "nota " + fmt.Sprint(8.5)   // "nota 8.5"
+    "ok: " + fmt.Sprint(true)   // "ok: true"
+
+Uma letra entre aspas simples também não é um texto:
+
+    "a" + 'b'   // não compila
+
+Onde se erra: juntar pedaços com + em um laço de milhares de voltas. Cada
+soma copia o texto inteiro de novo. Nesse caso, junte em uma lista e use
+strings.Join, ou use o strings.Builder.

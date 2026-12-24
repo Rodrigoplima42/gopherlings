@@ -1,0 +1,20 @@
+Um molde com lacunas
+
+O primeiro texto é o molde, e cada % marca uma lacuna. A letra diz como o
+valor aparece, e a ordem diz qual valor entra em cada uma.
+
+    fmt.Printf("%s: %d%%\n", "bateria", 80)   // bateria: 80%
+    fmt.Printf("%T %v\n", 2.5, 2.5)           // float64 2.5
+    fmt.Printf("%q\n", "oi")                  // "oi"
+
+Para escrever um % de verdade, são dois. O %T mostra o tipo, e ajuda a
+investigar. O %q põe as aspas.
+
+O compilador não lê o molde, porque para ele é só um texto. Quem confere é o
+vet. Sem ele, o programa rodaria e mostraria algo como %!d(string=Ana) no
+meio da frase.
+
+O f do nome é de format. Sprintf e Fprintf usam o mesmo molde.
+
+Onde se erra: usar %d para tudo o que parece número. Um float64 pede %f ou
+%v. Na dúvida, %v aceita qualquer coisa.

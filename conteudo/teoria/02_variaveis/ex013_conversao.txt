@@ -1,0 +1,25 @@
+Só com pedido
+
+Outras linguagens convertem números sozinhas, e às vezes perdem um pedaço no
+caminho sem avisar. O Go exige que você escreva a conversão, e aí ela está à
+vista de quem lê.
+
+Vale até entre inteiros de tamanhos diferentes:
+
+    var a int32 = 1
+    var b int64 = 2
+    a + b          // não compila
+    int64(a) + b   // 3
+
+Ao passar para inteiro, as casas decimais são cortadas, e não arredondadas:
+
+    nota := 9.99
+    int(nota)          // 9
+    math.Round(nota)   // 10
+
+Um número escrito direto na conta é mais livre, porque ainda não tem tipo.
+Por isso nota * 2 funciona.
+
+Onde se erra: converter na direção errada. Trocar o preço para int também
+faz os tipos baterem, e joga fora os centavos. Leve todos para o tipo que
+não perde nada.

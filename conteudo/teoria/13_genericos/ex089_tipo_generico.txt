@@ -1,0 +1,27 @@
+Um molde de tipos
+
+Uma struct com colchetes ainda não é um tipo. É um molde, e só vira um tipo
+com a lacuna preenchida.
+
+    type Par[A, B any] struct {
+        Um   A
+        Dois B
+    }
+
+    p := Par[string, int]{"Ana", 30}
+    p.Dois                      // 30
+    p.Dois = "trinta"           // não compila
+    q := Par{Um: "Bia", Dois: 5}  // não compila
+
+Em uma função, o Go descobre o tipo olhando os argumentos. Em uma struct,
+você precisa escrever.
+
+Você já usava moldes prontos: []T e map[C]V funcionam com qualquer tipo
+desde sempre.
+
+Às vezes o método precisa devolver "nada" sem saber qual é o tipo. O jeito é
+var vazio T, que dá o valor zero, seja ele qual for.
+
+Onde se erra: ler o item e esquecer que ele continua lá. Olhar e tirar são
+dois passos. Um slice só encurta quando você guarda uma fatia menor no lugar
+dele.

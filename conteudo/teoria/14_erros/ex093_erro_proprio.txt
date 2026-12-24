@@ -1,0 +1,28 @@
+Um erro que leva dados
+
+O tipo error é uma interface com um método só, Error() string. Ter esse
+método é tudo o que é preciso. O resto da struct é seu, e pode guardar o que
+ajude a resolver o problema.
+
+    type ErroDeLinha struct {
+        Linha int
+    }
+
+    func (e ErroDeLinha) Error() string {
+        return "problema na linha " + strconv.Itoa(e.Linha)
+    }
+
+    var err error = ErroDeLinha{Linha: 3}
+    err         // problema na linha 3
+    err.Linha   // não compila
+
+Guardado como error, só a mensagem fica à vista. Para chegar aos dados, o
+errors.As procura nas camadas um erro daquele tipo e o copia para a sua
+variável.
+
+Compare: errors.Is pergunta "é este erro?", e errors.As pergunta "é deste
+tipo?".
+
+Onde se erra: misturar valor e ponteiro. Se a função devolve
+&ErroDeLinha{...}, a variável do errors.As também precisa ser um ponteiro.
+Senão, ele não acha.

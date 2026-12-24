@@ -1,0 +1,22 @@
+Vida curta
+
+Uma variável vive no bloco em que nasceu. Quanto menor o bloco, menos código
+pode mexer nela, e menos há para lembrar. O if com ponto e vírgula leva isso
+ao mínimo.
+
+O uso mais comum é tentar algo e já olhar se deu certo:
+
+    if n, err := strconv.Atoi("41"); err == nil {
+        fmt.Println(n + 1)   // 42
+    }
+
+O n e o err existem só ali. Logo abaixo, outro if pode usar os mesmos nomes
+sem confusão.
+
+O bloco do else também os enxerga, porque faz parte do mesmo if.
+
+Se você precisa do valor depois, a criação tem que vir antes, em uma linha
+própria. É esse o critério: quem usa, e até onde.
+
+Onde se erra: criar outra variável com o mesmo nome lá fora, só para o erro
+sumir, e deixar a de dentro. São duas, e a de fora fica com o valor zero.

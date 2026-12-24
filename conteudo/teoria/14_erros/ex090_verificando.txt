@@ -1,0 +1,19 @@
+O erro é uma resposta
+
+Em outras linguagens, um erro pula por cima do código até alguém o pegar, e
+a chamada não mostra que isso pode acontecer. No Go, ele é só mais um valor
+devolvido. Quem lê vê onde pode dar errado e o que se faz nesse caso.
+
+    _, err := os.ReadFile("nao-existe.txt")
+    err != nil   // true
+    err          // open nao-existe.txt: no such file or directory
+
+O costume é tratar o problema logo e sair. O caminho em que tudo dá certo
+segue encostado à esquerda, sem degraus.
+
+Dá trabalho escrever tantas vezes, e é a maior reclamação sobre a linguagem.
+Em troca, quase nenhum erro passa sem alguém ter decidido algo sobre ele.
+
+Onde se erra: usar o resultado antes de olhar o erro. Se o erro não é nil, o
+resultado não vale nada. E leia a condição em voz alta: "se há um erro", e
+não "se não há".

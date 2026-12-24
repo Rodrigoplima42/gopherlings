@@ -1,0 +1,24 @@
+Criar e mudar
+
+O Go separa os dois gestos de propósito. Com :=, nasce um nome. Com =, um
+nome que já existe recebe outro valor. Trocar um pelo outro é erro nas duas
+direções.
+
+O perigo está em um bloco de dentro, em que o := é aceito, porque ali o nome
+ainda não foi criado:
+
+    n := 1
+    if n > 0 {
+        n := 2
+        fmt.Println(n)   // 2
+    }
+    n   // 1
+
+São duas variáveis com o mesmo nome. A de dentro esconde a de fora, e some
+na chave que fecha. Isso se chama sombra.
+
+Com vários nomes à esquerda, basta que um seja novo. Os outros só recebem o
+valor.
+
+Onde se erra: usar := dentro de um if ou de um for para mudar algo de fora.
+Compila, parece certo, e o valor de fora continua igual.

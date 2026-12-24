@@ -1,0 +1,24 @@
+Entregar a receita
+
+Sem parênteses, o nome é a própria função, como uma receita que você entrega
+a alguém. Com parênteses, é o prato pronto. Quem recebe a receita decide
+quando e com que ingredientes usá-la.
+
+    func negativo(n int) bool {
+        return n < 0
+    }
+
+    slices.ContainsFunc([]int{4, -2}, negativo)   // true
+    slices.IndexFunc([]int{4, -2}, negativo)      // 1
+
+O tipo precisa combinar: o que entra e o que sai. O nome dos parâmetros não
+conta.
+
+Se a função é curta e só serve ali, dá para escrevê-la no lugar, sem nome:
+
+    maior := func(n int) bool { return n > 3 }
+    slices.ContainsFunc([]int{4, -2}, maior)   // true
+
+Onde se erra: ler "not enough arguments in call to" e procurar o argumento
+que falta. A palavra importante é call. Você não queria chamar, queria
+entregar.

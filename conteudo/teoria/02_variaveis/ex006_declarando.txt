@@ -1,0 +1,22 @@
+Um nome para um valor
+
+O := faz três coisas de uma vez: cria o nome, escolhe o tipo olhando para o
+valor e guarda o valor lá. Nos exemplos daqui, o que vem depois de // é o
+resultado daquela linha.
+
+    preco := 4.5       // tipo: float64
+    aberto := true     // tipo: bool
+    dobro := preco * 2
+    dobro              // 9
+
+Um nome que ninguém criou dá "undefined". Isso evita um engano comum em
+outras linguagens, em que um nome com uma letra trocada cria outra variável
+em silêncio.
+
+O := só funciona dentro de uma função. Fora delas, é preciso usar var.
+
+Por costume, os nomes em Go são curtos e juntos: precoTotal, e não
+preco_total.
+
+Onde se erra: diante de um "undefined", criar uma variável na hora. Antes,
+veja se o nome já não existe em outra linha, escrito de outro jeito.

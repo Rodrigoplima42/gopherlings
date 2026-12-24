@@ -1,0 +1,25 @@
+Colado na chave
+
+O motivo é o mesmo do if: o ponto e vírgula invisível. Uma linha que termina
+em } parece completa. O Go encerra o if ali, e o else da linha de baixo fica
+sem dono.
+
+Muito código em Go nem usa else. Quando um lado termina com return, o resto
+da função já é o outro lado:
+
+    func porta(aberta bool) string {
+        if aberta {
+            return "entre"
+        }
+        return "toque a campainha"
+    }
+
+    porta(false)   // "toque a campainha"
+
+Assim o caminho principal fica encostado à esquerda, sem um degrau a mais.
+
+O Go também não tem o atalho com ? e :, comum em outras linguagens. Os
+criadores acharam que ele deixava as linhas difíceis de ler.
+
+Onde se erra: consertar a chave e deixar a condição ao contrário. Leia em
+voz alta o que cada lado faz.

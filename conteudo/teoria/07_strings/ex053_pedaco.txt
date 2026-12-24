@@ -1,0 +1,27 @@
+Da posição até antes da outra
+
+O fim fica de fora, e isso tem vantagens. O tamanho do pedaço é a diferença
+entre os dois números. E dois pedaços vizinhos usam o mesmo número, sem
+sobra nem falta:
+
+    placa := "BRA2E19"
+    placa[:3]             // "BRA"
+    placa[3:]             // "2E19"
+    len(placa[2:6])       // 4
+
+Pense nas posições como marcas entre as letras, e não em cima delas. O 0
+fica antes da primeira.
+
+O pedaço não copia nada. Ele aponta para o mesmo texto, e por isso é tão
+barato.
+
+As posições contam bytes. Em um texto com acentos, um corte pode cair no
+meio de uma letra e estragá-la.
+
+Passar do fim derruba o programa:
+
+    placa[:20]   // panic
+
+Onde se erra: contar a partir do 1. Escreva o texto no papel com os números
+embaixo, começando do 0, e marque onde o pedaço começa e onde o próximo
+começaria.

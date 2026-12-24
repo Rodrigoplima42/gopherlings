@@ -1,0 +1,29 @@
+Cada caso no seu canto
+
+Em C e em Java, um case sem break continua no de baixo. Esquecer o break é
+um defeito tão comum que o Go inverteu a regra: cada caso acaba sozinho, e
+um case vazio simplesmente não faz nada.
+
+Vários valores para o mesmo resultado vão no mesmo case:
+
+    func dias(mes int) int {
+        switch mes {
+        case 2:
+            return 28
+        case 4, 6, 9, 11:
+            return 30
+        }
+        return 31
+    }
+
+    dias(6)   // 30
+    dias(7)   // 31
+
+Repetir um valor em dois casos não compila, porque o segundo nunca seria
+usado.
+
+O default pega o que sobrou. Pode ficar em qualquer lugar, mas o costume é o
+fim.
+
+Onde se erra: trazer o hábito de empilhar os cases um embaixo do outro. Em
+Go, o de cima fica sem nada para fazer.

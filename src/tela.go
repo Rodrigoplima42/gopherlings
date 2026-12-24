@@ -125,6 +125,22 @@ func mostrarDicas(e *Exercicio, r Resultado, quantas int) {
 	}
 }
 
+// mostrarTeoria é o botão de teoria: o que está por trás do exercício, sem entregar a resposta.
+func mostrarTeoria(e *Exercicio) {
+	titulo, texto, _ := strings.Cut(e.Teoria(), "\n")
+	fmt.Println(amarelo(negrito("Teoria: " + titulo)))
+	for linha := range strings.SplitSeq(texto, "\n") {
+		// Os exemplos de código são as linhas recuadas.
+		if strings.HasPrefix(linha, "    ") {
+			linha = colorir(linha)
+		}
+		if linha != "" {
+			linha = "  " + linha
+		}
+		fmt.Println(linha)
+	}
+}
+
 func mostrarRecuado(texto string) {
 	for linha := range strings.SplitSeq(texto, "\n") {
 		fmt.Println("  " + linha)

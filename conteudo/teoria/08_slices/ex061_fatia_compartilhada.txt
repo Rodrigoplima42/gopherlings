@@ -1,0 +1,27 @@
+Quem mais está olhando?
+
+Atribuir um slice copia as três informações: onde, quantos e quanto cabe. O
+"onde" é o mesmo endereço, então os dois nomes olham para os mesmos itens.
+
+Com uma função é igual. Ela recebe uma cópia do slice, mas não dos itens:
+
+    func zerar(n []int) {
+        n[0] = 0
+    }
+
+    dados := []int{7, 8}
+    zerar(dados)
+    dados   // [0 8]
+
+É de propósito. Copiar um milhão de itens a cada chamada seria lento.
+
+A surpresa maior vem com o append. Se ainda há espaço por trás, ele escreve
+ali mesmo, por cima do vizinho:
+
+    base := []int{1, 2, 3}
+    inicio := base[:1]
+    inicio = append(inicio, 99)
+    base   // [1 99 3]
+
+Onde se erra: supor que = faz uma cópia, como faz com um int. Se alguém vai
+mudar os itens e outro precisa deles como estavam, copie de verdade.

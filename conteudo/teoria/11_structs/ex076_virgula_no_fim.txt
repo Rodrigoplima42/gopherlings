@@ -1,0 +1,24 @@
+De novo o ponto e vírgula
+
+Lembra do ponto e vírgula invisível? Ele entra no fim de toda linha que
+termina com um nome, um número, um texto ou uma chave que fecha. Em uma
+lista com várias linhas, isso cortaria a lista no meio. A vírgula no fim
+mostra que ainda não acabou.
+
+    cores := []string{
+        "azul",
+        "rosa",
+    }
+    len(cores)   // 2
+
+Se a chave fecha na mesma linha do último item, a vírgula não é necessária:
+[]int{1, 2}.
+
+O mesmo vale para uma chamada de função com os argumentos em várias linhas.
+
+A regra ajuda quem trabalha em equipe. Acrescentar um item muda uma linha
+só, e no histórico do git aparece só ela.
+
+Onde se erra: seguir a mensagem ao pé da letra. "Unexpected newline in
+composite literal" fala da quebra de linha, mas a quebra está bem. O que
+falta vem logo antes dela.

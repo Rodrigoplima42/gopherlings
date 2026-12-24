@@ -1,0 +1,27 @@
+A cópia que a função recebe
+
+Em Go, tudo é passado por cópia. A função ganha uma variável nova, com o
+mesmo valor, e trabalha nela. O que acontece lá dentro fica lá dentro.
+
+Um ponteiro também é copiado, mas a cópia de um endereço leva ao mesmo
+lugar:
+
+    func trocar(a, b *int) {
+        *a, *b = *b, *a
+    }
+
+    x, y := 1, 2
+    trocar(&x, &y)
+    x   // 2
+    y   // 1
+
+O & aparece na chamada, à vista de quem lê: esta função pode mudar o meu x.
+
+Há outra saída, muitas vezes melhor: a função devolve o valor novo, e quem
+chamou decide guardar. O append é assim.
+
+Os slices e os maps já levam um endereço por dentro. Por isso mudar um item
+deles aparece do lado de fora.
+
+Onde se erra: mudar só o tipo do parâmetro. São três lugares que precisam
+combinar: o parâmetro, o uso dentro da função e a chamada.

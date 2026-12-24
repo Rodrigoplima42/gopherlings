@@ -1,0 +1,25 @@
+O ponto de partida
+
+Um acumulador precisa de um começo que não mude a conta. Em uma soma, é o 0.
+Em uma multiplicação, é o 1. Em um texto que vai crescendo, é o vazio.
+
+E para achar o maior? Começar com 0 parece bom, até a lista só ter
+negativos. O melhor começo é o primeiro item:
+
+    graus := []int{-8, -3, -5}
+    maior := graus[0]
+    for _, g := range graus {
+        if g > maior {
+            maior = g
+        }
+    }
+    maior   // -3
+
+Com 0 de partida, a resposta seria 0, uma temperatura que não está na lista.
+
+O acumulador é criado antes do laço. Se nascesse dentro, começaria de novo a
+cada volta.
+
+Onde se erra: ver um resultado zero e procurar o erro na conta. Zero
+multiplicado por qualquer coisa continua zero. Olhe primeiro de onde ele
+partiu.

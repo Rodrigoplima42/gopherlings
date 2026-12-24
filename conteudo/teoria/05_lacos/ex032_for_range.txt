@@ -1,0 +1,25 @@
+Posição e valor
+
+O range entrega um par a cada volta. A posição vem primeiro, e o valor
+depois. Com um nome só, o Go entende que você quer a posição.
+
+    cores := []string{"azul", "rosa"}
+    for i, cor := range cores {
+        fmt.Println(i, cor)
+    }
+
+    // 0 azul
+    // 1 rosa
+
+Em uma lista de textos, a confusão logo aparece, porque uma posição não é um
+texto. Em uma lista de números, os dois são inteiros, e o engano passa
+calado: a conta é feita com 0, 1, 2.
+
+O _ é o jeito de dizer "sei que isto vem, e não preciso". Sem ele, a posição
+seria uma variável sem uso, e o Go recusaria.
+
+O range percorre também textos, maps e canais. Em cada um, o par tem outro
+sentido.
+
+Onde se erra: confiar no nome que você deu. Chamar a posição de preco não
+faz dela um preço.

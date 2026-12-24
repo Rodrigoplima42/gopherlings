@@ -1,0 +1,22 @@
+Uma posição além do fim
+
+Em C, ler além do fim devolve lixo, e o programa segue com ele. É a origem
+de muitas falhas de segurança. O Go confere cada acesso e, se não existe,
+para tudo. É um panic.
+
+    fila := []int{5, 6, 7}
+    i := 3
+    fila[i]   // panic
+
+A mensagem conta a história toda: "index out of range [3] with length 3". O
+primeiro número é a posição pedida, e o segundo, o tamanho. Se são iguais,
+faltou descontar 1.
+
+O compilador não avisa porque o tamanho de um slice só se conhece com o
+programa rodando.
+
+Uma lista vazia não tem último item. O tamanho menos 1 dá -1, e é outro
+panic. Quando a lista pode vir vazia, confira o len antes.
+
+Onde se erra: ler só a mensagem e não a linha. Embaixo dela vem o caminho
+das chamadas, e a primeira linha do seu arquivo é onde a queda aconteceu.

@@ -1,0 +1,25 @@
+Soltos ou em uma lista
+
+Dentro da função, o parâmetro com ... é um slice comum. Do lado de fora,
+quem chama escreve valores soltos, e o Go monta a lista. Pode não vir
+nenhum, e aí ela chega vazia.
+
+Só o último parâmetro pode ser assim. O append é um exemplo que você vai
+usar muito:
+
+    a := []int{1, 2}
+    b := []int{8, 9}
+    append(a, 3, 4)   // [1 2 3 4]
+    append(a, b...)   // [1 2 8 9]
+
+Na última linha, os três pontos desfazem a lista. Sem eles, o Go tentaria
+pôr uma lista inteira no lugar de um número.
+
+Os tipos precisam ser exatamente iguais. O Println pede valores de qualquer
+tipo, e uma lista de textos não é uma lista disso:
+
+    nomes := []string{"Ana", "Bia"}
+    fmt.Println(nomes...)   // não compila
+
+Onde se erra: confundir os lados. Na declaração, os três pontos vêm antes do
+tipo. Na chamada, depois da lista.

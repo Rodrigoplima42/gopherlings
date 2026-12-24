@@ -1,0 +1,30 @@
+A regra do tipo que falta
+
+Antes de 2022, uma função servia para um tipo só, ou usava any e perdia as
+conferências. Com os genéricos, o tipo é preenchido em cada chamada, e tudo
+continua conferido.
+
+O Go confere o corpo da função uma vez, para todos os tipos possíveis. Se a
+regra é any, só vale o que todo tipo sabe fazer, e nem todos sabem somar ou
+comparar. A regra existe para prometer mais:
+
+    type Numero interface {
+        ~int | ~float64
+    }
+
+    func Somar[T Numero](lista []T) T {
+        var total T
+        for _, n := range lista {
+            total += n
+        }
+        return total
+    }
+
+    Somar([]int{2, 3})        // 5
+    Somar([]float64{0.5, 1})  // 1.5
+    Somar([]string{"a"})      // não compila
+
+O | é "ou", e o ~ aceita também os tipos feitos a partir daquele.
+
+Onde se erra: usar genéricos cedo demais. Escreva a função para um tipo. Se
+surgir uma cópia igual para outro, aí sim.

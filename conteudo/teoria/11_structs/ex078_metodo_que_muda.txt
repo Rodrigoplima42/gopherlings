@@ -1,0 +1,27 @@
+Receber o próprio ou uma cópia
+
+O valor que vem antes do nome do método segue a regra de qualquer parâmetro:
+é copiado. Mudar um campo da cópia não aparece para ninguém, e o compilador
+não vê nada de estranho.
+
+    type Porta struct {
+        Aberta bool
+    }
+
+    func (p *Porta) Alternar() {
+        p.Aberta = !p.Aberta
+    }
+
+    var sala Porta
+    sala.Alternar()
+    sala.Aberta   // true
+
+A chamada não mudou. O Go escreveu (&sala).Alternar() por você.
+
+Na dúvida, use ponteiro. É o certo se o método muda algo, e também se a
+struct é grande, porque evita a cópia. O costume é que todos os métodos de
+um tipo sigam a mesma escolha.
+
+Onde se erra: chamar um método desses em um valor que está em um map. Ele
+não tem endereço fixo, e a linha não compila. Tire para uma variável, ou
+guarde ponteiros no map.

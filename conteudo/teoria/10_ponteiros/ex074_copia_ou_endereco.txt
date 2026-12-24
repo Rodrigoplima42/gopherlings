@@ -1,0 +1,31 @@
+Gêmeos ou a mesma pessoa
+
+Copiar uma struct cria um gêmeo. São iguais naquele momento, e dali em
+diante cada um segue a sua vida.
+
+    type Caixa struct {
+        Itens int
+    }
+
+    a := Caixa{Itens: 3}
+    b := a
+    a == b   // true
+    b.Itens = 10
+    a.Itens  // 3
+    a == b   // false
+
+Com ponteiros, o == pergunta outra coisa: é o mesmo endereço?
+
+    p, q := &a, &a
+    p == q   // true
+
+O ponto funciona dos dois jeitos. Se p é um ponteiro, p.Itens já segue o
+endereço, sem precisar escrever (*p).Itens.
+
+Use a cópia para valores pequenos, como um ponto na tela ou uma data. Use o
+ponteiro quando a coisa tem uma identidade, e todos precisam ver as
+mudanças.
+
+Onde se erra: contar com a cópia quando há um slice ou um map dentro da
+struct. O campo é copiado, mas os itens continuam divididos entre os dois
+gêmeos.

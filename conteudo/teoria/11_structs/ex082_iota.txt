@@ -1,0 +1,28 @@
+Uma linha copia a de cima
+
+Em um grupo de constantes, a linha que não tem valor repete a expressão da
+anterior. Se a de cima é um número fixo, todas ficam com ele. O iota é uma
+expressão que muda sozinha, porque vale o número da linha.
+
+    type Nivel int
+
+    const (
+        Baixo Nivel = iota + 1
+        Medio
+        Alto
+    )
+
+    Baixo   // 1
+    Alto    // 3
+
+As três usam iota + 1. É um jeito de deixar o zero livre para "não
+informado", que é onde toda variável começa.
+
+O tipo próprio protege: uma função que pede um Nivel não aceita uma variável
+int por engano.
+
+Na tela aparece só o número. Para ver o nome, dê ao tipo um método String.
+
+Onde se erra: achar que só essas opções são possíveis. Nivel(50) compila sem
+problema. E incluir uma opção no meio muda o número das que vêm depois, o
+que atrapalha se eles já foram gravados.

@@ -1,0 +1,22 @@
+O endereço de um valor
+
+Cada variável mora em um lugar da memória, e esse lugar tem um endereço. Um
+ponteiro é uma variável que guarda o endereço de outra. Quem tem o endereço
+pode ler e mudar o que está lá.
+
+    nota := 7
+    p := &nota   // tipo: *int
+    *p           // 7
+    nota = 9
+    *p           // 9
+
+O p não guardou o 7. Guardou onde a nota mora, e por isso viu a mudança.
+
+O asterisco tem dois papéis. Em um tipo, *int se lê "ponteiro para int".
+Antes de um ponteiro, *p se lê "o que está nesse endereço".
+
+Comparado ao C, o do Go é mais manso. Não há contas com endereços, e a
+memória é liberada sozinha quando ninguém mais aponta para ela.
+
+Onde se erra: misturar as duas coisas em uma atribuição. Um int não entra em
+um *int. Um é a casa, e o outro, o endereço dela.

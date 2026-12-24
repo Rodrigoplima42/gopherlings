@@ -1,0 +1,25 @@
+O tamanho faz parte
+
+Para o Go, [3]int e [4]int são tipos tão diferentes quanto int e string.
+Como o tamanho é conhecido na compilação, uma posição fixa e errada nem
+chega a rodar.
+
+Um array é um valor inteiro. Copiar copia tudo, e o == compara item por
+item:
+
+    a := [2]int{1, 2}
+    b := a
+    b[0] = 9
+    a        // [1 2]
+    b        // [9 2]
+    a == b   // false
+
+Com três pontos no lugar do número, o Go conta os itens para você:
+[...]string{"a", "b"} tem tamanho 2.
+
+No dia a dia você verá poucos arrays. Eles servem para o que tem mesmo um
+tamanho fixo, como as 64 casas de um tabuleiro. E são a base dos slices, que
+vêm a seguir.
+
+Onde se erra: usar o tamanho como posição. Com três itens, as posições são
+0, 1 e 2, e a 3 já é a do vizinho.

@@ -1,0 +1,23 @@
+Começar pronto
+
+Em C, uma variável sem valor traz o que havia antes naquele pedaço da
+memória. Em outras linguagens, ela vale null, e usá-la derruba o programa. O
+Go limpa tudo: cada tipo tem um valor de partida, sempre o mesmo.
+
+    var preco float64
+    preco         // 0
+    var lista []int
+    len(lista)    // 0
+
+A biblioteca do Go tira proveito disso. Muitos tipos já funcionam no valor
+zero, sem preparo nenhum:
+
+    var texto strings.Builder
+    texto.WriteString("oi")
+    texto.String()   // "oi"
+
+Um tipo composto, como uma struct, começa com o valor zero em cada parte.
+
+Onde se erra: confundir zero com "ninguém informou". Uma idade 0 pode ser de
+um bebê ou de um campo esquecido. Se a diferença importa, guarde essa
+informação em outro lugar, como um bool.

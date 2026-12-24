@@ -1,0 +1,25 @@
+Uma mochila de variáveis
+
+Uma função criada dentro de outra leva consigo as variáveis de fora que ela
+usa. Não é uma cópia. É a própria variável, dividida entre as duas.
+
+    total := 0
+    somar := func(n int) {
+        total += n
+    }
+    somar(5)
+    somar(2)
+    total   // 7
+
+Mesmo depois que a função de fora termina, a variável continua viva enquanto
+alguém puder usá-la. O nome técnico é closure, ou fechamento.
+
+O que decide se algo é lembrado é o lugar em que ele nasce. O que é criado
+do lado de fora dura entre as chamadas. O que é criado dentro começa de novo
+em cada uma.
+
+E cada vez que a função de fora roda, nasce outra variável, sem ligação com
+as anteriores.
+
+Onde se erra: criar tudo o mais perto possível do uso. Em geral é um bom
+conselho, mas aqui a distância é que faz a memória.

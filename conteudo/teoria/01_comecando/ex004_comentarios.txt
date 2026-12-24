@@ -1,0 +1,20 @@
+Recados e documentação
+
+Um comentário conta o que o código não consegue dizer: por que foi feito
+assim, que cuidado tomar. O compilador pula tudo.
+
+Com /* e */, ele pode ficar até no meio de uma linha:
+
+    total := 5 /* reais */ + 1
+    total   // 6
+
+Em Go, um comentário também é documentação. O que vem logo acima de uma
+função, sem linha em branco no meio, explica a função. O editor o mostra
+quando você para o mouse em cima do nome, e o comando go doc o mostra no
+terminal. Experimente go doc fmt.Println.
+
+O costume é começar com o nome da função: "Soma devolve a soma dos dois
+números".
+
+Onde se erra: achar que // sempre começa um comentário. Dentro de aspas é só
+texto, como em "https://go.dev".

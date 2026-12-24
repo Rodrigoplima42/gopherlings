@@ -1,0 +1,26 @@
+Quando não cabe mais
+
+Um int8 usa 8 bits, e com 8 bits só dá para escrever 256 números diferentes.
+Metade vai para os negativos. O int comum usa 64 bits nos computadores de
+hoje.
+
+Se o valor está escrito no código, o compilador percebe que não cabe. Com o
+programa rodando, ninguém avisa. O número dá a volta, como um marcador de
+quilômetros antigo:
+
+    var b int8 = 127
+    b++
+    b   // -128
+
+Os tipos com u, como uint8, não têm negativos e chegam ao dobro. O byte é
+outro nome para o uint8.
+
+Tamanhos pequenos valem a pena com milhões de valores, ou quando o formato
+de um arquivo pede.
+
+Onde se erra: usar uint para algo que nunca é negativo, como uma quantidade.
+Ao tirar 1 de zero, o resultado é um número gigantesco:
+
+    var itens uint
+    itens--
+    itens   // 18446744073709551615

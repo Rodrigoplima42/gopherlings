@@ -1,0 +1,24 @@
+Uma caixa sem etiqueta
+
+O any é uma interface que não pede método nenhum, e por isso qualquer valor
+serve. O preço é que você também não pode fazer nada com ele. Só sabe que há
+algo na caixa.
+
+    var x any = 3.5
+    x + 1         // não compila
+    x.(float64)   // 3.5
+    x.(int)       // panic
+
+Os parênteses abrem a caixa: afirmo que aqui há um float64. Se for mentira,
+o programa cai. O 3.5 não é convertido para int. A pergunta é só se o tipo é
+aquele.
+
+O nome any é de 2022. Em código mais antigo você verá interface{}, que é o
+mesmo.
+
+Ele faz sentido quando o tipo não pode mesmo ser conhecido, como no Println
+ou ao ler um JSON desconhecido.
+
+Onde se erra: usar any para não ter que pensar no tipo. O compilador para de
+ajudar, e os enganos só aparecem com o programa rodando. Um tipo certo ou um
+genérico quase sempre serve.

@@ -1,0 +1,28 @@
+Perguntas no lugar de valores
+
+Com um valor ao lado, o switch compara: este valor é igual ao do case? Se o
+case tem uma pergunta, a comparação é entre um número e um sim ou não. Por
+isso a mensagem fala em converter um bool para int.
+
+Sem nada ao lado, é como se houvesse um true ali. Vale o primeiro case
+verdadeiro:
+
+    func sinal(n int) string {
+        switch {
+        case n < 0:
+            return "negativo"
+        case n == 0:
+            return "zero"
+        }
+        return "positivo"
+    }
+
+    sinal(-3)   // "negativo"
+    sinal(0)    // "zero"
+
+A ordem importa, como em uma fila de else if. Os casos de cima têm a
+preferência.
+
+Onde se erra: usar break dentro de um switch que está em um for. Ele sai só
+do switch, e o laço continua. Para sair dos dois, use return ou um laço com
+etiqueta.

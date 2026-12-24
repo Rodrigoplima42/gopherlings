@@ -1,0 +1,29 @@
+A cópia da vez
+
+A cada volta, o range copia o item para a variável. Você trabalha no
+rascunho, e o original fica guardado na lista.
+
+Com uma struct a armadilha é a mesma, só que mais difícil de ver:
+
+    type Planta struct {
+        Altura int
+    }
+
+    horta := []Planta{{10}, {20}}
+    for _, p := range horta {
+        p.Altura += 5
+        fmt.Println(p.Altura)
+    }
+    horta   // [{10} {20}]
+
+    // 15
+    // 25
+
+Dentro do laço, tudo parece ter funcionado. Só depois se vê que nada ficou.
+
+Para ler, a cópia é ótima, porque não há risco de estragar nada. Para mudar,
+é preciso falar do item que está na lista, pelo endereço dele, que é
+lista[posição].
+
+Onde se erra: conferir com um Println no lugar errado. Mostre a lista depois
+do laço, e não a variável dentro dele.

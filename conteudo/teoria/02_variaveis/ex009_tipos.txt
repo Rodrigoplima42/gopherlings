@@ -1,0 +1,20 @@
+O tipo vem depois
+
+Em Go, lê-se da esquerda para a direita: var idade int, "variável idade, do
+tipo int". O tipo decide quanto espaço o valor ocupa e o que se pode fazer
+com ele.
+
+    var cheio bool = 1      // não compila
+    var ano int = 2.5       // não compila
+    var peso float64 = 3
+    peso / 2                // 1.5
+
+O 3 entrou em um float64 sem reclamação. Um número escrito no código ainda
+não tem um tipo fixo, e se adapta se couber. O 2.5 não cabe em um inteiro.
+
+Com := você não escreve o tipo, mas ele existe do mesmo jeito. O var com
+tipo é útil quando não há um valor para começar, ou quando o tipo que o Go
+escolheria não é o que você quer.
+
+Onde se erra: pôr aspas em volta de um número. "20" é um texto que tem dois
+caracteres, e nenhuma conta aceita um texto.

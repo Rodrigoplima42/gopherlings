@@ -1,0 +1,20 @@
+O nome que não guarda
+
+O _ se chama identificador vazio. Dá para pôr qualquer coisa nele, quantas
+vezes quiser, e nunca dá para ler de volta.
+
+    _, depois, _ := strings.Cut("cor=azul", "=")
+    depois   // "azul"
+
+Ele existe por causa de duas regras que se chocam. Uma função com três
+resultados pede três nomes, e uma variável sem uso é erro. O _ cumpre as
+duas.
+
+Também é um recado para quem lê: sei que vem algo aqui, e resolvi não usar.
+É diferente de esquecer.
+
+O _ não conta como nome novo. Se só ele estiver à esquerda, use = e não :=.
+
+Onde se erra: jogar fora o que não devia. Muitas funções devolvem um erro no
+fim, e pôr _ ali quer dizer "se falhar, não quero saber". O programa segue
+com um valor errado, e a causa fica difícil de achar.

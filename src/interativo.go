@@ -27,6 +27,7 @@ type interativo struct {
 	conteudo            []byte
 	dicasVisiveis       int
 	confirmandoRecomeco bool
+	naTeoria            bool
 	aviso               string
 }
 
@@ -50,6 +51,8 @@ func (m *interativo) Rodar(inicial *Exercicio) error {
 
 func (m *interativo) tratar(tecla rune) (sair bool, err error) {
 	confirmou := m.confirmandoRecomeco && tecla == 'r'
+	estavaNaTeoria := m.naTeoria
+	m.naTeoria = false
 	if tecla != teclaEnter {
 		m.confirmandoRecomeco = false
 		m.aviso = ""
@@ -61,6 +64,9 @@ func (m *interativo) tratar(tecla rune) (sair bool, err error) {
 		} else {
 			m.dicasVisiveis++
 		}
+		m.desenhar()
+	case 'e':
+		m.naTeoria = !estavaNaTeoria
 		m.desenhar()
 	case 'n':
 		if m.resultado.Situacao == Passou {
@@ -86,6 +92,8 @@ func (m *interativo) tratar(tecla rune) (sair bool, err error) {
 		return false, m.confirmarRecomecoDeTudo()
 	case 's', 'q', teclaFim:
 		return true, nil
+	default:
+		m.naTeoria = estavaNaTeoria // a tela continua como está
 	}
 	return false, nil
 }
@@ -109,6 +117,7 @@ func (m *interativo) irPara(e *Exercicio) error {
 func (m *interativo) avaliar() error {
 	m.aviso = ""
 	m.confirmandoRecomeco = false
+	m.naTeoria = false
 	m.terminal.Limpar()
 	mostrarCabecalho(m.curso, m.atual)
 	fmt.Println(apagado("Compilando..."))
@@ -135,12 +144,16 @@ func (m *interativo) avaliar() error {
 func (m *interativo) desenhar() {
 	m.terminal.Limpar()
 	mostrarCabecalho(m.curso, m.atual)
-	mostrarResultado(m.resultado)
-	if m.resultado.Situacao == Passou {
-		mostrarSolucao(m.atual)
-	}
-	if m.dicasVisiveis > 0 {
-		mostrarDicas(m.atual, m.resultado, m.dicasVisiveis)
+	if m.naTeoria {
+		mostrarTeoria(m.atual)
+	} else {
+		mostrarResultado(m.resultado)
+		if m.resultado.Situacao == Passou {
+			mostrarSolucao(m.atual)
+		}
+		if m.dicasVisiveis > 0 {
+			mostrarDicas(m.atual, m.resultado, m.dicasVisiveis)
+		}
 	}
 	if m.aviso != "" {
 		fmt.Printf("\n%s\n", amarelo(m.aviso))
@@ -148,20 +161,30 @@ func (m *interativo) desenhar() {
 	fmt.Printf("\n%s\n", m.botoes())
 }
 
+// botoes ocupa duas linhas, para caber em 80 colunas: a do exercício e a do curso.
 func (m *interativo) botoes() string {
-	dica, seguir := "[d] dica", "[p] pular"
+	dica, teoria, seguir := "[d] dica", "[e] teoria", "[p] pular"
 	if m.dicasVisiveis > 0 {
 		dica = "[d] mais dica"
+	}
+	if m.naTeoria {
+		teoria = "[e] voltar"
 	}
 	if m.resultado.Situacao == Passou {
 		seguir = "[n] próximo"
 	}
-	linha := ""
-	for _, botao := range []string{dica, seguir, "[l] lista", "[r] recomeçar", "[t] resetar tudo", "[s] sair"} {
-		linha += negrito(botao[:3]) + botao[3:] + "  "
-	}
+	linhas := emLinha(dica, teoria, seguir) + "\n" +
+		emLinha("[l] lista", "[r] recomeçar", "[t] resetar tudo", "[s] sair")
 	if !m.terminal.TeclaDireta {
-		linha += apagado("(tecla + Enter)")
+		linhas += apagado("(tecla + Enter)")
+	}
+	return linhas
+}
+
+func emLinha(botoes ...string) string {
+	linha := ""
+	for _, botao := range botoes {
+		linha += negrito(botao[:3]) + botao[3:] + "  "
 	}
 	return linha
 }

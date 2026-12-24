@@ -1,0 +1,23 @@
+Linhas que são listas
+
+Uma tabela, em Go, é uma lista em que cada item é outra lista. As linhas não
+sabem umas das outras, e podem até ter tamanhos diferentes:
+
+    escada := [][]int{{1}, {1, 1}, {1, 2, 1}}
+    len(escada)      // 3
+    len(escada[0])   // 1
+    escada[2][1]     // 2
+
+O make cria os itens da lista de fora com o valor zero deles. O valor zero
+de uma lista é nil, uma lista sem nada. Então há linhas, mas nenhuma tem
+colunas:
+
+    grade := make([][]int, 2)
+    grade[0] == nil   // true
+    grade[0][0]       // panic
+
+Leia grade[i][j] em dois passos: pegue a linha i, e dela o item j.
+
+Onde se erra: criar uma linha só, fora do laço, e guardar a mesma em todas
+as posições. Todas olham para os mesmos itens, e escrever em uma escreve em
+todas. Cada linha precisa do próprio make.

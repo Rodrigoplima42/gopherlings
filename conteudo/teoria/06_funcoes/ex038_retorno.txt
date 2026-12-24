@@ -1,0 +1,23 @@
+O que sai
+
+Uma função pode fazer algo, como imprimir, ou responder algo. Para
+responder, ela usa o return, que entrega o valor a quem chamou e encerra a
+função na hora.
+
+    func cubo(n int) int {
+        return n * n * n
+    }
+
+    cubo(3)             // 27
+    cubo(2) + cubo(1)   // 9
+
+A chamada vale o que foi devolvido, e pode entrar em uma conta.
+
+Em algumas linguagens, a última linha é devolvida sozinha. No Go, uma conta
+solta na linha é um valor que ninguém pegou, e ele aponta: "is not used".
+
+O que vier depois do return, no mesmo bloco, nunca roda.
+
+Onde se erra: imprimir no lugar de devolver. Na tela parece o mesmo, mas
+quem chamou não recebe nada e não consegue continuar a conta. Deixe a função
+calcular, e quem a chamou decidir o que mostrar.

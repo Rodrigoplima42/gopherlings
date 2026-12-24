@@ -1,0 +1,25 @@
+Escrito em pedra
+
+Uma string é uma sequência de bytes que ninguém pode alterar. Graças a isso,
+ela pode ser dividida entre várias partes do programa sem cópia e sem susto:
+ninguém vai mudá-la pelas suas costas.
+
+Ler uma posição é permitido, e o que sai é um número, o byte:
+
+    fruta := "banana"
+    fruta[0]           // 98
+    fruta[0] = 'c'     // não compila
+
+As funções que parecem mudar um texto criam outro:
+
+    strings.ReplaceAll(fruta, "a", "o")   // "bonono"
+    fruta                                 // "banana"
+
+A variável pode passar a guardar o texto novo. O que não muda é o texto, e
+não o nome.
+
+Para mexer em muitas letras, converta para []rune, que é um slice comum, e
+volte com string no fim.
+
+Onde se erra: ver o texto original intacto e achar que a função falhou. Ela
+devolveu o resultado, e alguém precisa guardá-lo.

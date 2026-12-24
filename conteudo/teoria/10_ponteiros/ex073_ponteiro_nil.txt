@@ -1,0 +1,26 @@
+O endereço de lugar nenhum
+
+O valor zero de um ponteiro é nil. Não é o endereço de um zero. É a falta de
+um endereço, e não há o que ler ali.
+
+    type Pessoa struct {
+        Nome  string
+        Amigo *Pessoa
+    }
+
+    ana := Pessoa{Nome: "Ana"}
+    ana.Amigo == nil   // true
+    ana.Amigo.Nome     // panic
+
+A mensagem é uma das mais famosas do Go: "invalid memory address or nil
+pointer dereference". Dereference é seguir o endereço.
+
+O nil é útil para dizer que algo pode faltar. Um *int distingue "zero" de
+"não informado", o que um int não consegue.
+
+A conferência vem antes de qualquer uso, e o costume é sair cedo, com um
+return.
+
+Onde se erra: conferir um ponteiro e seguir outro. Em ana.Amigo.Amigo há
+dois endereços, e cada um pode ser nil. Procure na linha da queda todos os
+pontos em que um endereço é seguido.

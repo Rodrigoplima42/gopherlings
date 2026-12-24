@@ -1,0 +1,22 @@
+Um for para tudo
+
+Outras linguagens têm while, do e for. O Go ficou com uma palavra só, que
+muda de forma. Com uma condição, repete enquanto ela for verdadeira. Serve
+para quando não se sabe quantas voltas serão:
+
+    folhas, dobras := 1, 0
+    for folhas < 1000 {
+        folhas *= 2
+        dobras++
+    }
+    dobras   // 10
+
+Sem nada, for { ... } repete para sempre, até um break ou um return. É como
+funcionam os servidores, que ficam à espera do próximo pedido.
+
+Em um laço com condição, algo dentro dele precisa empurrar a condição para o
+falso. Se nada muda, a resposta é sempre a mesma.
+
+Onde se erra: a mudança existe, mas vai para o lado errado, ou só acontece
+dentro de um if que nunca é verdadeiro. Se o seu programa ficar preso no
+terminal, Ctrl+C encerra.

@@ -1,0 +1,28 @@
+Funções com dono
+
+Um método é uma função com um parâmetro a mais, escrito antes do nome. Esse
+parâmetro é o valor que vem antes do ponto na chamada. O Go não tem uma
+palavra como this ou self. Você escolhe o nome, e o costume é a inicial do
+tipo.
+
+Não precisa ser uma struct. Qualquer tipo seu pode ter métodos:
+
+    type Celsius float64
+
+    func (c Celsius) Fahrenheit() float64 {
+        return float64(c)*9/5 + 32
+    }
+
+    calor := Celsius(40)
+    calor.Fahrenheit()   // 104
+
+Só nos seus, porém. Os tipos de outros pacotes, e os prontos, são fechados:
+
+    func (n int) Dobro() int {   // não compila
+        return n * 2
+    }
+
+Os métodos ficam fora da struct, em qualquer lugar do mesmo pacote.
+
+Onde se erra: usar o nome do campo sozinho, como em Java. Aqui os campos são
+sempre de alguém, e é preciso dizer de quem.

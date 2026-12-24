@@ -1,0 +1,27 @@
+Uma ficha com campos
+
+Uma struct cria um tipo seu, com os campos que o assunto pede. Em vez de
+três listas soltas, uma de nomes, outra de anos e outra de preços, uma lista
+de fichas.
+
+    type Cidade struct {
+        Nome      string
+        Populacao int
+    }
+
+    c := Cidade{Nome: "Olinda"}
+    c.Populacao   // 0
+    c             // {Olinda 0}
+    c.Estado      // não compila
+
+O campo deixado de fora fica com o valor zero, sem aviso.
+
+Dá para criar sem os nomes, só com os valores na ordem: Cidade{"Olinda",
+350000}. É curto, mas quebra quando alguém acrescenta um campo. Prefira os
+nomes.
+
+Para investigar, fmt.Printf("%+v\n", c) mostra também o nome dos campos.
+
+Onde se erra: pôr dois pontos ou vírgula dentro do tipo. Na declaração, cada
+campo fica em uma linha, só com o nome e o tipo. Os dois pontos aparecem ao
+criar o valor.

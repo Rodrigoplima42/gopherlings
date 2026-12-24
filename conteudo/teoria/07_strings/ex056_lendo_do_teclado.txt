@@ -1,0 +1,24 @@
+Uma linha de cada vez
+
+O Scanner é como um dedo que desce pela página. O Scan avança uma linha. O
+Text só lê onde o dedo está. Sem avançar, a resposta é sempre a mesma.
+
+O Scan também responde se havia uma linha, e por isso combina com o for:
+
+    folha := strings.NewReader("sol\nmar")
+    leitor := bufio.NewScanner(folha)
+    for leitor.Scan() {
+        fmt.Println(leitor.Text())
+    }
+
+    // sol
+    // mar
+
+Repare que aqui ele lê de um texto. Serve qualquer fonte: o teclado, que é o
+os.Stdin, um arquivo, a internet.
+
+O que chega é sempre texto. Se você espera um número, ainda falta converter.
+
+Onde se erra: usar um Scanner para linhas gigantes. O limite de cada uma é
+64 KB. Passando disso, o Scan para e devolve false, como se tivesse acabado,
+e só o método Err conta o motivo.

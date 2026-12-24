@@ -1,0 +1,24 @@
+Sumir de verdade
+
+Uma chave com o valor zero continua ocupando lugar. Ela conta no len e
+aparece no range. Só o delete a tira de lá.
+
+    precos := map[string]int{"pão": 1, "bolo": 20}
+    delete(precos, "bolo")
+    delete(precos, "torta")
+    precos   // map[pão:1]
+
+O segundo delete não achou nada, e tudo bem. Não é preciso perguntar antes.
+
+Ao contrário do append, ele muda o próprio map. Todos os que têm aquele map
+veem a mudança, porque passar um map adiante não o copia.
+
+Dá para apagar durante um range pelo mesmo map, sem problema. E o clear, de
+2023, esvazia tudo de uma vez:
+
+    clear(precos)
+    len(precos)   // 0
+
+Onde se erra: conferir só pelo valor. Depois de remover ou de guardar false,
+a leitura dá false nos dois casos. É o len, ou o segundo valor da leitura,
+que mostra a diferença.

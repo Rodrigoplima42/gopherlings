@@ -1,0 +1,25 @@
+Largura e casas
+
+Entre o % e a letra cabem dois números, separados por um ponto: quanto
+espaço ocupar e quantas casas mostrar.
+
+    fmt.Sprintf("[%6d]", 42)      // "[    42]"
+    fmt.Sprintf("[%-6s]", "sol")  // "[sol   ]"
+    fmt.Sprintf("[%6.1f]", 9.87)  // "[   9.9]"
+
+O sinal de menos encosta à esquerda. É assim que se alinham as colunas de
+uma tabela.
+
+O valor não muda. Só o texto que o mostra é arredondado, e a variável
+continua com todas as casas.
+
+Um float64 guarda uma aproximação, e às vezes ela aparece:
+
+    a, b := 0.1, 0.2
+    a + b   // 0.30000000000000004
+
+Por isso dinheiro de verdade costuma ser guardado em centavos, em um int. A
+vírgula só entra na hora de mostrar.
+
+Onde se erra: chamar o Sprintf e esperar ver algo na tela. O S é de string:
+ele devolve o texto, e você decide o que fazer com ele.

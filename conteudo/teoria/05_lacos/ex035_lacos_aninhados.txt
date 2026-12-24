@@ -1,0 +1,25 @@
+Voltas dentro de voltas
+
+O laço de dentro começa do zero a cada volta do de fora. Se o de fora dá 4
+voltas e o de dentro dá 5, o miolo roda 20 vezes.
+
+O de dentro pode usar a variável do de fora, e é aí que as formas aparecem.
+Aqui, cada pessoa cumprimenta só as que vêm depois dela:
+
+    nomes := []string{"Ana", "Bia", "Rui"}
+    for i, a := range nomes {
+        for _, b := range nomes[i+1:] {
+            fmt.Println(a, b)
+        }
+    }
+
+    // Ana Bia
+    // Ana Rui
+    // Bia Rui
+
+O número de voltas de dentro diminui: 2, 1, 0.
+
+Cuidado com o tamanho. Com mil itens em cada laço, já é um milhão de voltas.
+
+Onde se erra: olhar o código inteiro de uma vez. Fixe o de fora em um valor
+e pergunte o que o de dentro faz. Depois passe para o próximo.

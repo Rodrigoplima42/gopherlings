@@ -1,0 +1,22 @@
+Embrulhar sem perder
+
+Uma mensagem como "não existe" diz pouco. Cada função no caminho pode
+acrescentar o que estava fazendo, e o resultado se lê como uma história: "ao
+abrir a agenda: open agenda.txt: no such file".
+
+O embrulho guarda o erro original dentro do novo. O errors.Is abre camada
+por camada até achar:
+
+    _, err := os.ReadFile("nao-existe.txt")
+    errors.Is(err, fs.ErrNotExist)   // true
+    err == fs.ErrNotExist            // false
+
+O próprio os já embrulha, para dizer o nome do arquivo. Por isso o == falha:
+ele só compara a camada de fora.
+
+Dentro do Errorf, %v e %w escrevem o mesmo texto. A diferença não se vê na
+tela, só na hora de procurar.
+
+Onde se erra: reconhecer um erro pelo texto, com strings.Contains. A
+mensagem é para pessoas, e alguém um dia vai corrigir uma vírgula. Para o
+programa, compare o valor.

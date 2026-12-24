@@ -1,0 +1,25 @@
+Do texto ao programa
+
+O Go nasceu no Google e foi aberto ao público em 2009. A ideia era uma
+linguagem pequena, rápida de compilar e fácil de ler, mesmo em projetos com
+centenas de pessoas.
+
+Antes de rodar, o arquivo passa pelo compilador, que lê tudo e o transforma
+em um programa. Se algo estiver errado, nada roda, nem as linhas que vêm
+antes do erro.
+
+O Println aceita vários valores, separa cada um com um espaço e pula uma
+linha no fim:
+
+    fmt.Println("sol", "mar")
+    fmt.Println(2 + 3)
+
+    // sol mar
+    // 5
+
+Todo programa começa na função main do pacote main. As outras só rodam se
+alguém as chamar.
+
+Onde se erra: olhar só para o lugar da setinha. Ela mostra onde o Go
+desistiu de entender, e a causa costuma estar um pouco antes. Leia a linha
+inteira.

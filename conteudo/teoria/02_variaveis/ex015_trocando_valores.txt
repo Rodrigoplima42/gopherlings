@@ -1,0 +1,23 @@
+Primeiro lê, depois guarda
+
+Em uma atribuição com vários nomes, o Go faz todas as contas da direita com
+os valores antigos. Só então guarda os resultados, todos de uma vez.
+
+    x, y := 1, 2
+    x, y = y, x+y
+    x   // 2
+    y   // 3
+
+O x+y usou o x antigo, que era 1. Em duas linhas separadas, o x já teria
+mudado, e a soma daria 4.
+
+A quantidade precisa ser igual dos dois lados:
+
+    x, y = 5   // não compila
+
+É útil também quando uma função devolve mais de um valor, o que é muito
+comum em Go, como você verá logo adiante.
+
+Onde se erra: usar isso para tudo. Criar cinco variáveis sem relação na
+mesma linha economiza espaço e cansa quem lê. Deixe para valores que andam
+juntos, como x e y.

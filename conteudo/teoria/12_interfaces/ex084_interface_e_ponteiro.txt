@@ -1,0 +1,26 @@
+O valor guardado é uma cópia
+
+Uma interface guarda uma cópia do que você põe nela. Se guardasse o valor, e
+o método quisesse mudá-lo, a mudança iria para a cópia escondida, e o
+original ficaria igual. O Go prefere recusar.
+
+    type Somador interface {
+        Somar()
+    }
+    type Contador struct{ n int }
+
+    func (c *Contador) Somar() { c.n++ }
+
+    c := Contador{}
+    c.Somar()
+    c.n                   // 1
+    var s Somador = c     // não compila
+
+Chamar c.Somar() direto funciona, porque o Go pega o endereço de c para
+você. Com a interface, ele não faz isso sozinho.
+
+O contrário é livre. Se os métodos recebem o valor, tanto o valor quanto o
+ponteiro cumprem a interface.
+
+Onde se erra: resolver tirando o * do método. O erro some, e a mudança
+também. A mensagem dá a pista: "method has pointer receiver".

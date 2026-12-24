@@ -1,0 +1,22 @@
+Fatiar sem copiar
+
+As regras são as mesmas dos textos: o começo entra, o fim fica de fora, e o
+tamanho é a diferença. O 3 em [:3] pode ser lido como "os três primeiros".
+
+    n := []int{50, 60, 70, 80, 90}
+    n[1:3]        // [60 70]
+    len(n[1:3])   // 2
+    n[len(n)-1:]  // [90]
+    n[2:2]        // []
+
+Uma fatia é outra janela para o mesmo array, e não uma cópia. Mudar um item
+por ela muda no original, o que será o assunto do próximo exercício.
+
+Um fim além do espaço que existe é um panic:
+
+    n[2:9]   // panic
+
+O Go não aceita posições negativas. Para contar do fim, use o len.
+
+Onde se erra: achar que o segundo número é uma quantidade. Em n[1:3], não
+são três itens a partir do 1. É da posição 1 até antes da 3.

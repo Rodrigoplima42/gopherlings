@@ -1,0 +1,19 @@
+Nada de bagagem extra
+
+Em muitas linguagens, os imports se acumulam. Ninguém sabe mais quais são
+usados, e ninguém tem coragem de apagar. O Go resolveu isso na raiz: se está
+ali, é porque alguém usa.
+
+Há também uma razão prática. Cada pacote importado precisa ser lido na hora
+de compilar, e um dos objetivos do Go sempre foi compilar rápido.
+
+    import "time"   // não compila
+
+Sozinha, a linha está certa. O erro é nenhuma outra linha usar o time.
+
+Isso incomoda quando você apaga um Println de teste e o fmt fica sobrando.
+Quase todo editor resolve sozinho: com a extensão de Go, salvar o arquivo já
+põe os imports que faltam e tira os que sobram.
+
+Onde se erra: usar um pacote só para o erro sumir. Se ele não serve para
+nada, tire a linha.

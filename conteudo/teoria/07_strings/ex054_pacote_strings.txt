@@ -1,0 +1,21 @@
+Uma oficina de textos
+
+Como um texto não muda, todas as funções do strings trabalham do mesmo
+jeito: recebem um e devolvem outro. As mais usadas:
+
+    strings.Split("a,b,c", ",")               // [a b c]
+    strings.Join([]string{"x", "y"}, "-")     // "x-y"
+    strings.Contains("limonada", "nada")      // true
+    strings.Fields("  o  sol  ")              // [o sol]
+
+O Go não reclama se você chama uma dessas e ignora a resposta. Para o
+compilador, pode ser que a função também faça outra coisa, como imprimir.
+
+As chamadas podem ir uma dentro da outra. A de dentro roda primeiro.
+
+Onde se erra: confundir Trim com TrimSuffix. O Trim recebe um conjunto de
+letras e tira todas as que achar nas pontas. O TrimSuffix tira aquele fim
+exato, uma vez:
+
+    strings.TrimRight("batata", "ta")    // "b"
+    strings.TrimSuffix("batata", "ta")   // "bata"

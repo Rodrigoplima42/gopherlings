@@ -1,0 +1,23 @@
+Zero ou ausente
+
+Dar um zero no lugar de um erro é prático, e às vezes esconde uma diferença
+importante. O segundo valor existe para isso. O nome mais comum para ele é
+ok.
+
+    gols := map[string]int{"Marta": 3, "Rui": 0}
+    n, ok := gols["Rui"]
+    n    // 0
+    ok   // true
+    _, ok = gols["Zeca"]
+    ok   // false
+
+O Rui jogou e não fez gol. O Zeca nem está na lista.
+
+Se só interessa saber se está lá, o _ descarta o valor.
+
+Há casos em que o zero basta. Um map de bool pode ser usado como um
+conjunto, porque a chave que não existe já responde false.
+
+Onde se erra: deduzir a presença pelo valor, perguntando se é maior que zero
+ou se é diferente de vazio. Funciona até aparecer um item que vale zero de
+verdade.

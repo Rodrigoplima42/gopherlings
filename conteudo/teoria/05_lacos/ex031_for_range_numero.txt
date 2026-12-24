@@ -1,0 +1,24 @@
+Contar a partir do zero
+
+Desde 2024, o range aceita um número. Antes, era preciso escrever as três
+partes do for mesmo para o caso mais simples.
+
+A contagem começa em 0 porque as posições das listas também começam. Assim
+os dois combinam sem nenhum ajuste:
+
+    dias := []string{"seg", "ter"}
+    for i := range 2 {
+        fmt.Println(i, dias[i])
+    }
+
+    // 0 seg
+    // 1 ter
+
+São exatamente n voltas, de 0 a n-1. Com zero ou com um número negativo,
+nenhuma.
+
+Se o número da volta não interessa, o nome pode sumir: for range 3 { ... }.
+
+Onde se erra: mudar o range para range 4, para chegar ao 3. Aí são quatro
+voltas, e a primeira ainda é a 0. Quando o que se mostra é diferente do que
+se conta, ajuste só na hora de mostrar.

@@ -1,0 +1,21 @@
+Criou, usou
+
+Quando alguém cria uma variável e não a usa, quase sempre esqueceu algo.
+Trocou o nome, ou apagou a linha que a lia. O Go prefere parar e perguntar.
+
+Guardar um valor não conta como uso. É preciso ler:
+
+    func conta() {
+        total := 5   // não compila
+        total = 6
+    }
+
+A regra é só para variáveis de dentro de uma função. Os parâmetros e as
+variáveis de fora podem sobrar.
+
+Se for só por um momento, enquanto você testa, há um jeito de calar o aviso:
+escrever _ = total. O _ é um nome que joga fora o que recebe.
+
+Onde se erra: apagar a variável assim que o erro aparece. Pergunte antes
+para que ela tinha sido criada. Se a conta foi feita, alguém devia estar
+usando o resultado.

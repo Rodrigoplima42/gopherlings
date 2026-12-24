@@ -1,0 +1,29 @@
+O que sobra
+
+O resto é muito útil para o que dá voltas. Um relógio volta ao zero depois
+do 23:
+
+    hora := 22
+    (hora + 5) % 24   // 3
+
+Também separa um número em partes. O resto por 10 é o último algarismo, e a
+divisão por 10 é o que vem antes:
+
+    ano := 2026
+    ano % 10   // 6
+    ano / 10   // 202
+
+Se o resto é zero, a divisão é exata. É assim que se descobre se um número é
+múltiplo de outro.
+
+O % é só para inteiros. Para os outros, há o math.Mod:
+
+    math.Mod(7.5, 2)   // 1.5
+
+Onde se erra: testar se um número é ímpar comparando o resto com 1. Com um
+negativo, o resto também é negativo:
+
+    n := -7
+    n % 2   // -1
+
+Compare com zero, que funciona sempre.

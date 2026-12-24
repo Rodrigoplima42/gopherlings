@@ -1,0 +1,25 @@
+De mão em mão
+
+Um canal comum não guarda nada. O valor passa de uma goroutine para outra
+como um objeto de mão em mão: se só um lado estendeu o braço, ele espera.
+
+Essa espera é útil, porque também sincroniza. Quando você recebe, sabe que o
+outro lado chegou até ali.
+
+Um canal com espaço funciona como uma prateleira. Quem envia só espera se
+ela estiver cheia:
+
+    fila := make(chan int, 2)
+    fila <- 10
+    fila <- 20
+    len(fila)   // 2
+    <-fila      // 10
+    <-fila      // 20
+
+Os valores saem na ordem em que entraram.
+
+Se todas as goroutines estão esperando, ninguém pode mais acordar ninguém. O
+Go percebe e encerra com "all goroutines are asleep - deadlock!".
+
+Onde se erra: ler a seta ao contrário. Ela mostra para onde o valor vai. Em
+c <- 5, entra no canal. Em <-c, sai dele.

@@ -1,0 +1,25 @@
+Tamanho e capacidade
+
+Um slice tem dois números. O tamanho, len, é quantos itens existem. A
+capacidade, cap, é quantos cabem antes de precisar de um array maior.
+
+    vagas := make([]string, 0, 2)
+    len(vagas)   // 0
+    cap(vagas)   // 2
+
+Com um número só, os itens já nascem, todos com o valor zero, e você os
+preenche pela posição:
+
+    precos := make([]int, 3)
+    precos[1] = 5
+    precos   // [0 5 0]
+
+São dois estilos, e cada um pede um make. Se vai usar append, comece com
+tamanho zero. Se vai escrever em precos[i], comece com o tamanho certo.
+
+Sem capacidade nenhuma também funciona. O Go vai trocando de array, e você
+paga um pouco mais de tempo.
+
+Onde se erra: misturar os dois. O append sempre põe no fim, depois do que já
+existe, e zeros também existem. A lista sai com o dobro do tamanho e uma
+fila de zeros na frente.

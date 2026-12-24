@@ -1,0 +1,24 @@
+A última chance
+
+Um panic interrompe a função na hora, mas antes de sair ela roda o que foi
+adiado. O mesmo acontece com quem a chamou, e com quem chamou esse, até o
+programa cair. O recover, dentro de uma função adiada, interrompe a queda.
+
+Falta uma peça. Como a função adiada muda o que será devolvido? Se o
+resultado tem nome, ele é uma variável, e ela consegue mexer nele depois do
+return:
+
+    func nota() (n int) {
+        defer func() { n++ }()
+        return 9
+    }
+
+    nota()   // 10
+
+Repare nos () no fim. O defer pede uma chamada, e não só a função.
+
+Servidores usam isso para que um pedido com defeito não derrube os outros.
+
+Onde se erra: usar panic e recover no lugar dos erros comuns. Um arquivo que
+falta ou um número mal digitado são coisas esperadas. O panic é para o que
+nunca devia acontecer, como um defeito no código.

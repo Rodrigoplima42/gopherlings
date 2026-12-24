@@ -1,0 +1,24 @@
+Um passo de cada vez
+
+Um programa maior se faz em pedaços que funcionam. Resolva um TODO, salve,
+veja o teste andar e só então passe ao próximo.
+
+Repare em como os métodos se apoiam. Quando um já sabe a resposta, o outro
+só pergunta:
+
+    type Viagem struct{ Km, Horas float64 }
+
+    func (v Viagem) Media() float64 { return v.Km / v.Horas }
+    func (v Viagem) Rapida() bool   { return v.Media() > 80 }
+
+    ida := Viagem{Km: 300, Horas: 3}
+    ida.Rapida()   // true
+
+Se um dia a conta mudar, muda em um lugar só.
+
+Onde se erra: escrever tudo e só depois testar. Com cinco partes novas,
+qualquer uma pode ser a culpada. Com uma, não há dúvida.
+
+Depois daqui, há o A Tour of Go e o Effective Go, os guias oficiais, em
+go.dev, e o Go by Example, com um exemplo curto para cada assunto. Melhor
+ainda: faça um programa que resolva algo seu, mesmo pequeno.

@@ -1,0 +1,24 @@
+Quem vem antes
+
+O Go tem só cinco níveis de prioridade, bem menos que outras linguagens.
+Primeiro *, / e %. Depois + e -. Em seguida as comparações, o && e, por
+último, o ||.
+
+    2 + 3*4     // 14
+    (2 + 3) * 4 // 20
+    20 / 2 * 5  // 50
+
+No mesmo nível, a conta vai da esquerda para a direita, como na última
+linha.
+
+O gofmt, que arruma o código ao salvar, dá uma pista: ele tira os espaços em
+volta do que é feito primeiro. Se você queria a soma antes e ele escreveu 2
++ 3*4, falta um par de parênteses.
+
+Não há símbolo para potência. O ^ existe, mas faz outra coisa, com os bits:
+
+    2 ^ 3            // 1
+    math.Pow(2, 3)   // 8
+
+Onde se erra: fazer a conta de cabeça e supor que o Go leu igual. Na dúvida,
+ponha os parênteses.

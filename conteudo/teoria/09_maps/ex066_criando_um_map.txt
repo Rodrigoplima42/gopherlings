@@ -1,0 +1,22 @@
+Um dicionário precisa existir
+
+Um map acha o valor pela chave quase na mesma velocidade com dez itens ou
+com um milhão. Para isso, ele mantém uma tabela por trás, e alguém precisa
+criá-la.
+
+Um map que vale nil não tem tabela. Ler é permitido, e dá o valor zero,
+porque não há nada lá. Escrever não tem onde:
+
+    var placar map[string]int
+    placar["Ana"]       // 0
+    len(placar)         // 0
+    placar["Ana"] = 1   // panic
+
+É diferente do slice, que aceita append mesmo sendo nil. O append pode
+devolver outro slice. A atribuição em um map não devolve nada.
+
+As chaves precisam ser de um tipo que aceite ==, como textos e números. Uma
+lista não serve de chave.
+
+Onde se erra: criar uma struct com um map dentro e esquecer dele. O campo
+nasce nil, como qualquer outro, e a queda só vem na primeira escrita.

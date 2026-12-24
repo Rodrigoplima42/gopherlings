@@ -1,0 +1,25 @@
+Uma pilha de contas em aberto
+
+Cada chamada tem as suas próprias variáveis e espera a de dentro responder.
+As contas em aberto se empilham, e só começam a se fechar quando alguém
+responde sem perguntar a mais ninguém.
+
+    func algarismos(n int) int {
+        if n < 10 {
+            return 1
+        }
+        return 1 + algarismos(n/10)
+    }
+
+    algarismos(7)      // 1
+    algarismos(2026)   // 4
+
+São duas partes. A que para, no alto, e a que reduz o problema antes de
+perguntar de novo.
+
+Sem a parada, a pilha cresce até o limite, e o programa cai com "stack
+overflow". O limite normal do Go é 1 GB. O gopherlings usa um bem menor,
+para não ocupar a memória do seu computador.
+
+Onde se erra: ter a parada, mas nunca chegar a ela. Se o caso é n == 0 e a
+conta pula do 1 para o -1, ela segue para sempre.

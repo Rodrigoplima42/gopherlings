@@ -1,0 +1,24 @@
+O ponto e vírgula invisível
+
+O Go tem ponto e vírgula, como C e Java. Você quase não o vê porque o
+compilador o põe sozinho no fim de cada linha que parece completa.
+
+Uma condição seguida de uma quebra de linha parece completa. Ele entra ali,
+o if fica sem bloco, e a mensagem diz "unexpected newline, expected { after
+if clause".
+
+    hora := 20
+    if hora > 18 {
+        fmt.Println("Boa noite")
+    }
+
+    // Boa noite
+
+A regra tem uma vantagem: todo código em Go tem as chaves no mesmo lugar, e
+ninguém discute isso.
+
+As chaves são obrigatórias até com uma linha só. Isso evita o engano
+clássico de acrescentar uma segunda linha e ela ficar de fora do if.
+
+Onde se erra: pôr parênteses na condição, por hábito, e achar que faltou
+algo sem eles. Eles até funcionam, mas o gofmt os tira ao salvar.

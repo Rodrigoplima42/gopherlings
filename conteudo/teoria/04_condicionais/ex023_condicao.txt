@@ -1,0 +1,24 @@
+Sim ou não, nada mais
+
+Em C, em Python e em JavaScript, zero e texto vazio contam como falso. É
+curto de escrever e fácil de errar, porque cada linguagem tem a própria
+lista. O Go só aceita um bool, e a pergunta fica escrita.
+
+    nome := ""
+    nome == ""            // true
+    lista := []int{4, 8}
+    len(lista) > 0        // true
+
+Nem pedindo ele converte:
+
+    bool(1)   // não compila
+
+Outro engano famoso também fica de fora. Usar um = onde devia haver dois é
+uma atribuição, e não uma pergunta:
+
+    if nome = "Ana" {   // não compila
+    }
+
+Onde se erra: comparar um bool com true. Se a variável aberto já é um bool,
+escreva só if aberto, e if !aberto para o contrário. O resultado é o mesmo,
+e se lê como uma frase.

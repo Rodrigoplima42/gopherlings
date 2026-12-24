@@ -1,0 +1,29 @@
+Muitas mãos
+
+Uma goroutine é muito leve. Começa com poucos KB de memória, e um programa
+pode ter centenas de milhares. O Go as distribui entre os núcleos do
+processador, e enquanto uma espera, por um arquivo ou pela internet, outra
+trabalha.
+
+A main é uma goroutine também, e não espera ninguém. Quando ela acaba, o
+programa acaba, com as outras no meio do caminho. Alguém precisa avisar que
+terminou:
+
+    pronto := make(chan bool)
+    go func() {
+        fmt.Println("trabalhando")
+        pronto <- true
+    }()
+    <-pronto
+    fmt.Println("acabou")
+
+    // trabalhando
+    // acabou
+
+Aqui o aviso vem por um canal, que é o próximo assunto. Para muitas
+goroutines, o WaitGroup é mais prático.
+
+A ordem entre elas não é garantida, e muda de uma vez para outra.
+
+Onde se erra: pôr um time.Sleep na main e torcer. Funciona no seu
+computador, e falha em um mais lento.

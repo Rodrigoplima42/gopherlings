@@ -1,0 +1,27 @@
+Cada um do seu jeito
+
+Uma lista só aceita um tipo. Quando esse tipo é uma interface, cabem nela
+valores bem diferentes, desde que todos saibam fazer o que ela pede. O laço
+não pergunta quem é quem.
+
+    type Veiculo interface{ Rodas() int }
+    type Moto struct{}
+    type Onibus struct{ Eixos int }
+
+    func (m Moto) Rodas() int   { return 2 }
+    func (o Onibus) Rodas() int { return o.Eixos * 2 }
+
+    total := 0
+    for _, v := range []Veiculo{Moto{}, Onibus{Eixos: 3}} {
+        total += v.Rodas()
+    }
+    total   // 8
+
+O método certo é escolhido com o programa rodando, conforme o que há em cada
+posição.
+
+Um tipo novo entra na lista sem que o laço mude. É esse o ganho: quem usa
+não depende de quem existe.
+
+Onde se erra: tentar usar um campo pela interface. Por ela só se chega aos
+métodos. O v.Eixos não compila, mesmo que haja um ônibus ali.

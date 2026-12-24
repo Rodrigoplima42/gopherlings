@@ -1,0 +1,22 @@
+O que entra
+
+Um parâmetro é uma variável da função, que recebe o valor em cada chamada.
+Como em toda declaração do Go, o nome vem antes do tipo.
+
+Se vários seguidos têm o mesmo tipo, basta escrevê-lo uma vez, no último:
+
+    func repetir(a, b string, vezes int) string {
+        return strings.Repeat(a+b, vezes)
+    }
+
+    repetir("ha", "!", 2)   // "ha!ha!"
+
+Isso explica uma mensagem estranha. Sem tipo nenhum, o Go acha que os nomes
+são os tipos, e reclama de um tipo que não existe: "undefined: nome".
+
+Não há valor padrão para um parâmetro, nem duas funções com o mesmo nome e
+parâmetros diferentes. É uma escolha: ao ver o nome, você sabe qual função
+é.
+
+Onde se erra: escrever o tipo antes do nome, como em C ou Java. Em Go, int
+idade seria um parâmetro chamado int, do tipo idade.

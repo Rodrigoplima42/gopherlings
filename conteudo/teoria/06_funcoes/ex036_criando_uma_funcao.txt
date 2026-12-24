@@ -1,0 +1,31 @@
+Um nome para uma ação
+
+Uma função guarda instruções sob um nome. Escrevê-la não faz nada rodar.
+Quem faz são os parênteses, na chamada, e cada chamada roda tudo de novo.
+
+    func linha() {
+        fmt.Println("-----")
+    }
+
+    linha()
+    fmt.Println("cardápio")
+    linha()
+
+    // -----
+    // cardápio
+    // -----
+
+O Go lê o arquivo todo antes de começar, então a ordem das funções não
+importa. Muita gente põe a main primeiro, para o leitor ver logo o
+principal.
+
+Uma função com nome não pode ser escrita dentro de outra:
+
+    func fora() {   // não compila
+        func dentro() {}
+    }
+
+Um bom nome é um verbo que diz o que ela faz.
+
+Onde se erra: criar a função depois da última chave da main, mas esquecer
+uma chave no caminho. Aí ela fica dentro da main.

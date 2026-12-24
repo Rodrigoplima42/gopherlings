@@ -1,0 +1,28 @@
+Uma porta de entrada
+
+Há tipos que já funcionam no valor zero. Outros precisam de preparo: um map
+criado, um limite definido, um arquivo aberto. A função que cria garante que
+ninguém receba um valor pela metade.
+
+    type Baralho struct {
+        cartas []int
+    }
+
+    func NovoBaralho(n int) *Baralho {
+        b := &Baralho{}
+        for i := range n {
+            b.cartas = append(b.cartas, i+1)
+        }
+        return b
+    }
+
+    NovoBaralho(4).cartas   // [1 2 3 4]
+
+Devolver o endereço de uma variável de dentro da função seria um desastre em
+C. No Go é seguro: o compilador percebe e a guarda em um lugar que dura.
+
+Você já usou uma dessas, a bufio.NewScanner.
+
+Onde se erra: achar que ela é obrigatória. É só um costume. Nada impede
+alguém de escrever Baralho{} e ficar com um vazio. Se der, faça o valor zero
+funcionar.
