@@ -23,7 +23,7 @@ const (
 
 	// Memória em KB e tempo de processador em segundos. O segundo só serve para o caso de o
 	// gopherlings ser morto e deixar para trás um exercício que não termina.
-	comLimites = `ulimit -v 2000000 -t 20; exec "$0"`
+	comLimites = `ulimit -v 2000000; ulimit -t 20; exec "$0"`
 )
 
 // Executor compila os exercícios e os roda em outro processo, para que nada neles derrube o
