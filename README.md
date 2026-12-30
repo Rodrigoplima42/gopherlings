@@ -17,6 +17,8 @@ do javalings, do cpplings e do sharplings.
 
 Precisa do Go 1.27 ou mais novo. Não há mais nada para instalar.
 
+**Para ler ou imprimir:** a teoria deste curso também está em uma [apostila em PDF](https://github.com/Rodrigoplima42/buglings-curse/blob/main/pdf/apostila-go.pdf), com desenhos. A numeração é a mesma dos exercícios.
+
 ## Como usar
 
 ```sh
